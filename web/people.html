@@ -38,13 +38,13 @@ footer{padding:32px max(2.4vw,16px);font-size:14px;color:var(--jade)}footer p{ma
 <main><div id="list" role="group" aria-label="这一代的人物"></div>
 <article id="art" tabindex="-1" aria-live="polite"><div id="full"><h2 id="name"></h2><p id="rel"></p><p id="src"></p><div id="opts"><button id="trad" aria-pressed="false">看繁体原文</button><button id="note" aria-pressed="false">显示旧注</button></div><div id="text"></div></div><div id="blank" hidden></div></article></main>
 <footer><p>“史书原传”照录古籍，不改写原意。其中的评价与称谓（如“番”“贼”“煽乱”“贞节”）是当时写史者的立场，不代表今天的看法。</p>
-<p>“近人记述”照录当时的报刊和游记，日期是见报日期。战报多出自交战一方，数字常有夸大，“匪”等称呼也是一方的用语。录文未核对报纸原件，错字照旧。</p>
+<p>“近人记述”照录当时的报刊和游记，日期是见报日期。战报多出自交战一方，数字常有夸大，“匪”等称呼也是一方的用语。1949 年以后的报道带有当时的宣传口吻，数字也须另行核对。录文未核对报纸原件，错字照旧。</p>
 <p>正史据<a href="https://zh.wikisource.org/" style="color:inherit">维基文库</a>点校本。两部岷州志据影印本整理，标点为今人所加，□ 是看不清的字；难免有误，引用前请对照影印本。简体由程序转换，以繁体为准。</p></footer>
 <script src="data.js"></script><script src="people.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`);
-const KIND={old:'史书原传',near:'近人记述',new:'新撰列传'},WHY={prehistory:'史前没有文字，也就没有传记。',jin:'金代州治迁往今西和县，岷州旧城荒废，史书中暂未见到岷州人物的传记。',republic:'古籍的记载到清代为止，民国人物请看“近人记述”。',today:'古籍的记载到清代为止，当代人物将收在“近人记述”和“新撰列传”。'},NEAR={republic:'',today:'亲历者的讲述和当时的报道正在搜集。'};
+const KIND={old:'史书原传',near:'近人记述',new:'新撰列传'},WHY={prehistory:'史前没有文字，也就没有传记。',jin:'金代州治迁往今西和县，岷州旧城荒废，史书中暂未见到岷州人物的传记。',republic:'古籍的记载到清代为止，民国人物请看“近人记述”。',today:'古籍的记载到清代为止，当代人物请看“近人记述”。'},NEAR={republic:'',today:'亲历者的讲述和当时的报道正在搜集。'};
 let kind='old',era='qing',one=null,trad=false,note=false;
 const of=(k,e)=>PEOPLE.filter(p=>p.kind==k&&p.era==e);
 const para=s=>`<p>${esc(s).replace(/〔[^〔〕]*〕/g,'<small>$&</small>')}</p>`;
