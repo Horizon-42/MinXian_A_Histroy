@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """把 Markdown 传记生成网页数据 web/people.js 和 web/people-count.js。
-原传：各卷 02_人物小传/史书原传/*.md    新撰：各卷 03_正文/*.md（文件头写了“上线: 是”才会出现）
+原传：各卷 02_人物小传/史书原传/*.md    近人记述：各卷 02_人物小传/近人记述/*.md
+新撰：各卷 03_正文/*.md（文件头写了“上线: 是”才会出现）
 需要：pip install opencc-python-reimplemented==0.1.7"""
 import json, pathlib, re, sys
 from opencc import OpenCC
@@ -28,15 +29,15 @@ def simp(x):
     return [cc.convert(i) for i in x] if isinstance(x, list) else cc.convert(x).replace('「', '“').replace('」', '”').replace('『', '‘').replace('』', '’')
 
 out = []
-for kind, sub in (('old', '02_人物小传/史书原传'), ('new', '03_正文')):
+for kind, sub in (('old', '02_人物小传/史书原传'), ('near', '02_人物小传/近人记述'), ('new', '03_正文')):
     for era, d in zip(IDS, sorted(p for p in ROOT.iterdir() if re.match(r'\d\d_', p.name) and p.name[:2] != '00')):
         for f in sorted((d / sub).glob('*.md')):
             r = read(f)
             if not r: continue
             h, body, zan = r
             e = dict(kind=kind, era=era, name=h['人名'], rel=h.get('与岷县', ''), url=h.get('链接', ''))
-            if kind == 'old':
-                e |= dict(title=h['原题'], book=h['出处'], scan=h['底本'] == '影印辨读', body=body, zan=zan,
+            if kind != 'new':
+                e |= dict(title=h['原题'], book=h['出处'], scan=h['底本'] == '影印辨读', base=h['底本'], body=body, zan=zan,
                           sbook=simp(h['出处']), sbody=[simp(p) for p in body], szan=[simp(p) for p in zan])
             else:
                 e |= dict(title=h['人名'], book=h.get('文体', ''), scan=False, body=body, zan=zan)
@@ -44,7 +45,7 @@ for kind, sub in (('old', '02_人物小传/史书原传'), ('new', '03_正文'))
 keys = [(e['kind'], e['era'], e['name']) for e in out]
 if len(set(keys)) != len(keys): sys.exit('同一时代有重名的传')
 count = {}
-for e in out: count.setdefault(e['era'], {'old': 0, 'new': 0})[e['kind']] += 1
+for e in out: count.setdefault(e['era'], {'old': 0, 'near': 0, 'new': 0})[e['kind']] += 1
 J = lambda v: json.dumps(v, ensure_ascii=False, separators=(',', ':'))
 (ROOT / 'web/people.js').write_text('const PEOPLE=' + J(out) + ';\n', encoding='utf-8')
 (ROOT / 'web/people-count.js').write_text('const PCOUNT=' + J(count) + ';\n', encoding='utf-8')

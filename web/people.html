@@ -38,12 +38,13 @@ footer{padding:32px max(2.4vw,16px);font-size:14px;color:var(--jade)}footer p{ma
 <main><div id="list" role="group" aria-label="这一代的人物"></div>
 <article id="art" tabindex="-1" aria-live="polite"><div id="full"><h2 id="name"></h2><p id="rel"></p><p id="src"></p><div id="opts"><button id="trad" aria-pressed="false">看繁体原文</button><button id="note" aria-pressed="false">显示旧注</button></div><div id="text"></div></div><div id="blank" hidden></div></article></main>
 <footer><p>“史书原传”照录古籍，不改写原意。其中的评价与称谓（如“番”“贼”“煽乱”“贞节”）是当时写史者的立场，不代表今天的看法。</p>
+<p>“近人记述”照录当时的报刊和游记，日期是见报日期。战报多出自交战一方，数字常有夸大，“匪”等称呼也是一方的用语。录文未核对报纸原件，错字照旧。</p>
 <p>正史据<a href="https://zh.wikisource.org/" style="color:inherit">维基文库</a>点校本。两部岷州志据影印本整理，标点为今人所加，□ 是看不清的字；难免有误，引用前请对照影印本。简体由程序转换，以繁体为准。</p></footer>
 <script src="data.js"></script><script src="people.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`);
-const KIND={old:'史书原传',new:'新撰列传'},WHY={prehistory:'史前没有文字，也就没有传记。',jin:'金代州治迁往今西和县，岷州旧城荒废，史书中暂未见到岷州人物的传记。',republic:'古籍的记载到清代为止，民国人物的传记将收在“新撰列传”。',today:'古籍的记载到清代为止，当代人物的传记将收在“新撰列传”。'};
+const KIND={old:'史书原传',near:'近人记述',new:'新撰列传'},WHY={prehistory:'史前没有文字，也就没有传记。',jin:'金代州治迁往今西和县，岷州旧城荒废，史书中暂未见到岷州人物的传记。',republic:'古籍的记载到清代为止，民国人物请看“近人记述”。',today:'古籍的记载到清代为止，当代人物将收在“近人记述”和“新撰列传”。'},NEAR={republic:'',today:'亲历者的讲述和当时的报道正在搜集。'};
 let kind='old',era='qing',one=null,trad=false,note=false;
 const of=(k,e)=>PEOPLE.filter(p=>p.kind==k&&p.era==e);
 const para=s=>`<p>${esc(s).replace(/〔[^〔〕]*〕/g,'<small>$&</small>')}</p>`;
@@ -56,16 +57,16 @@ function draw(push=true){
  document.querySelector('main').style.gridTemplateColumns=here.length?'':'minmax(0,1fr)';
  $('full').hidden=!one;$('blank').hidden=!!one;
  if(one){
-  const t=trad&&one.kind=='old',body=one.kind=='old'&&!t?one.sbody:one.body,zan=one.kind=='old'&&!t?one.szan:one.zan,has=[...body,...zan].some(s=>s.includes('〔'));
+  const src=one.kind!='new',same=src&&one.body.join()==one.sbody.join(),t=trad&&src&&!same,body=src&&!t?one.sbody:one.body,zan=src&&!t?one.szan:one.zan,has=[...body,...zan].some(s=>s.includes('〔'));
   $('name').textContent=t?one.title:one.name;$('name').lang=$('text').lang=t?'zh-Hant':'zh-Hans';
   $('rel').textContent=one.rel;
-  $('src').innerHTML=one.kind=='old'?`${E.n}　${one.url?`<a href="${esc(one.url)}">${esc(one.sbook)}</a>`:esc(one.sbook)}${one.scan?'　据影印本整理':''}`:`${E.n}　新撰${one.book?'，仿'+esc(one.book):''}`;
-  $('trad').hidden=one.kind!='old';$('trad').textContent=trad?'看简体':'看繁体原文';$('trad').setAttribute('aria-pressed',trad);
+  $('src').innerHTML=src?`${E.n}　${one.url?`<a href="${esc(one.url)}">${esc(one.sbook)}</a>`:esc(one.sbook)}${one.scan?'　据影印本整理':one.kind=='near'?'　'+esc(one.base):''}`:`${E.n}　新撰${one.book?'，仿'+esc(one.book):''}`;
+  $('trad').hidden=!src||same;$('trad').textContent=trad?'看简体':'看繁体原文';$('trad').setAttribute('aria-pressed',trad);
   $('note').hidden=!has;$('note').textContent=note?'隐藏旧注':'显示旧注';$('note').setAttribute('aria-pressed',note);$('art').classList.toggle('bare',!note);
   $('text').innerHTML=body.map(para).join('')+(zan.length?`<div id="zan">${zan.map(para).join('')}</div>`:'');
- }else $('blank').innerHTML=kind=='old'?`<h2>${E.n}</h2><p>${WHY[era]||'这一代暂时没有传记。'}</p>`:`<h2>${E.n}</h2><p>这个时代的文体：${E.form[0]}。${E.form[1]}</p><p>这一代的新传会用这样的笔调来写，正在写作中。</p>`;
+ }else $('blank').innerHTML=kind=='near'?`<h2>${E.n}</h2><p>${NEAR[era]||'“近人记述”收民国以来的报刊、游记和口述。这一代的人物请看“史书原传”。'}</p>`:kind=='old'?`<h2>${E.n}</h2><p>${WHY[era]||'这一代暂时没有传记。'}</p>`:`<h2>${E.n}</h2><p>这个时代的文体：${E.form[0]}。${E.form[1]}</p><p>这一代的新传会用这样的笔调来写，正在写作中。</p>`;
  $('back').href='index.html#'+era;document.title=(one?one.name+'，':'')+'岷县人物志';
- if(push)try{history.replaceState(null,'','#'+(kind=='new'?'new/':'')+era+(one&&here[0]!=one?'/'+encodeURIComponent(one.name):''))}catch{}
+ if(push)try{history.replaceState(null,'','#'+(kind=='old'?'':kind+'/')+era+(one&&here[0]!=one?'/'+encodeURIComponent(one.name):''))}catch{}
 }
 const on=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)f(b)});
 const refocus=q=>document.querySelector(q)?.focus({preventScroll:true});
@@ -74,7 +75,7 @@ on('eras',b=>{era=b.dataset.e;draw();refocus('#eras [aria-current=true]')});
 on('list',b=>{one=of(kind,era)[b.dataset.i];draw();refocus('#list [aria-current=true]');
  if(matchMedia('(max-width:900px)').matches||$('art').getBoundingClientRect().top<0)$('art').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 $('trad').onclick=()=>{trad=!trad;draw(false)};$('note').onclick=()=>{note=!note;draw(false)};
-const go=()=>{const a=location.hash.slice(1).split('/');kind=a[0]=='new'?(a.shift(),'new'):'old';if(ERAS.some(e=>e.id==a[0]))era=a[0];let n=a[1]||'';try{n=decodeURIComponent(n)}catch{}one=of(kind,era).find(p=>p.name==n)||null;draw(false)};
+const go=()=>{const a=location.hash.slice(1).split('/');kind=a[0]=='new'||a[0]=='near'?a.shift():'old';if(ERAS.some(e=>e.id==a[0]))era=a[0];let n=a[1]||'';try{n=decodeURIComponent(n)}catch{}one=of(kind,era).find(p=>p.name==n)||null;draw(false)};
 addEventListener('hashchange',go);go();
 }
 </script></body></html>

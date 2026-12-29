@@ -212,7 +212,7 @@ function show(i,push=true){
  $('when').textContent=`${e.n}，自${/^\d/.test(e.y)?" ":""}${e.y} 年起`;$('place').textContent=e.place;
  $('q').textContent=e.q?`“${e.q}”`:e.src;$('src').textContent=e.q?e.src:'据新闻报道与公开资料整理';
  $('who').textContent=e.who;$('act').textContent=e.act;$('form').innerHTML=`<b>这个时代的文体：${e.form[0]}</b>${e.form[1]}`;
- const n=PCOUNT[e.id];$('bio').href='people.html#'+(n&&!n.old?'new/':'')+e.id;$('bio').textContent=n?`读这一代的 ${n.old+n.new} 篇人物传`:'去看人物志';
+ const n=PCOUNT[e.id];$('bio').href='people.html#'+(n&&!n.old?(n.near?'near/':'new/'):'')+e.id;$('bio').textContent=n?`读这一代的 ${n.old+n.near+n.new} 篇人物传`:'去看人物志';
  sel=null;if(far)look('human',false);key();
  $('prev').disabled=cur==0;$('next').disabled=cur==ERAS.length-1;
  [...$('eras').children].forEach((b,j)=>b.setAttribute('aria-current',j==cur));
