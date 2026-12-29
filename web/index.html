@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><title>岷县史图</title>
-<meta name="claude:search" content="一张可交互的岷县历史地图。用户按十六个时代切换，查看当时的地名、史料原文、人物和写作文体，并把 1702 年的疆域图与今天的地形对照。地图可以缩放拖动，并能切换到全国位置图。画面是深碧色的真实地形浮雕，配朱色标记。又称历史地图、时间轴、地方志可视化。">
+<meta name="claude:search" content="一张可交互的岷县历史地图。用户按十六个时代切换，查看当时的地名、史料原文和人物，并把 1702 年的疆域图与今天的地形对照。地图可以缩放拖动，并能切换到全国位置图。画面是深碧色的真实地形浮雕，配朱色标记。又称历史地图、时间轴、地方志可视化。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap">
 <style>
@@ -28,7 +28,7 @@ header button[aria-pressed=true]{background:var(--jade);color:var(--dark)}
 #tell{padding:clamp(20px,2.6vw,40px);display:grid;align-content:center}#story,#whereis{display:grid;gap:14px}[hidden]{display:none!important}
 #tell small{color:var(--jade);font-size:14px}.place{font-size:clamp(38px,4.6vw,64px);font-weight:900;line-height:1.1}
 blockquote{font-size:clamp(19px,1.7vw,24px);line-height:1.6;font-weight:600}
-#tell h3{font-size:20px}#style{border-top:1px solid #4d7b72;padding-top:12px;font-size:15px}
+#tell h3{font-size:20px}
 nav{display:flex;gap:8px}nav button{border:1px solid var(--jade);border-radius:4px;padding:0 18px}nav button:disabled{opacity:.35;cursor:default}
 #eras{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));background:var(--deep)}
 #eras button{padding:12px 4px 14px;border-top:4px solid #35605a;line-height:1.3;font-size:15px;white-space:nowrap}
@@ -46,13 +46,13 @@ footer{font-size:14px;color:var(--jade)}footer .in{display:grid;gap:10px}footer 
 @media(max-width:600px){header span{display:none}#rows button{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding-block:8px}#rows span{grid-column:1/-1;grid-row:2;height:12px}#rows em{text-align:right;font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><h1>岷县史图</h1><span>设计原型，史料仍在校核</span><a href="people.html">人物志</a><button id="towns" aria-pressed="false">显示今日乡镇</button></header>
+<header><h1>岷县史图</h1><span>从史前到今天的岷县</span><a href="people.html">人物志</a><button id="towns" aria-pressed="false">显示今日乡镇</button></header>
 <main>
 <section id="hero" aria-label="历史地图">
 <div class="zoom" id="mapbox"><svg id="map" viewBox="0 0 1450 1019" role="img" aria-label="岷县地形图，洮河自西流入，在县城处折向北"></svg>
 <div id="scale"><span></span></div><button id="where"><svg id="mini" viewBox="0 0 1450 1019" aria-hidden="true"></svg><span id="wheret">岷县在哪里</span></button>
 <div class="tools"><button data-z="2" aria-label="放大地图">放大</button><button data-z=".5" aria-label="缩小地图">缩小</button><button data-z="0">复原</button></div></div>
-<div id="tell" aria-live="polite"><div id="whereis" hidden><small>甘肃省定西市</small><div class="place">岷县</div><p>位于甘肃南部，洮河中游，青藏高原东缘。古称临洮、溢乐、岷州。</p><p>按直线算，在兰州正南约 <b>180</b> 公里，西安正西约 <b>450</b> 公里。</p></div><div id="story"><small id="when"></small><div class="place" id="place"></div><blockquote id="q"></blockquote><small id="src"></small><h3 id="who"></h3><p id="act"></p><p id="style"></p><a id="bio"></a><nav><button id="prev">上一代</button><button id="next">下一代</button></nav></div></div>
+<div id="tell" aria-live="polite"><div id="whereis" hidden><small>甘肃省定西市</small><div class="place">岷县</div><p>位于甘肃南部，洮河中游，青藏高原东缘。古称临洮、溢乐、岷州。</p><p>按直线算，在兰州正南约 <b>180</b> 公里，西安正西约 <b>450</b> 公里。</p></div><div id="story"><small id="when"></small><div class="place" id="place"></div><blockquote id="q"></blockquote><small id="src"></small><h3 id="who"></h3><p id="act"></p><a id="bio"></a><nav><button id="prev">上一代</button><button id="next">下一代</button></nav></div></div>
 </section>
 <div id="eras" role="group" aria-label="选择时代"></div>
 <section id="old" class="band"><div class="in"><h2>1702 年的岷州，许多地名今天还在</h2>
@@ -110,9 +110,9 @@ function draw(){
 function show(i,push=true){
  cur=Math.max(0,Math.min(ERAS.length-1,i));const e=ERAS[cur];
  $('when').textContent=`${e.n}，自${/^\d/.test(e.y)?" ":""}${e.y} 年起`;$('place').textContent=e.place;
- $('q').textContent=e.q?`“${e.q}”`:e.src;$('src').textContent=e.q?e.src:'据新闻与百科整理，待核';
- $('who').textContent=e.who;$('act').textContent=e.act;$('style').textContent='这一卷的文体：'+e.style;
- const n=PCOUNT[e.id];$('bio').href='people.html#'+(n&&!n.old?'new/':'')+e.id;$('bio').textContent=n?`读这一代的 ${n.old+n.new} 篇人物传`:'人物志（这一代暂缺）';
+ $('q').textContent=e.q?`“${e.q}”`:e.src;$('src').textContent=e.q?e.src:'据新闻报道与公开资料整理';
+ $('who').textContent=e.who;$('act').textContent=e.act;
+ const n=PCOUNT[e.id];$('bio').href='people.html#'+(n&&!n.old?'new/':'')+e.id;$('bio').textContent=n?`读这一代的 ${n.old+n.new} 篇人物传`:'去看人物志';
  if(far)locate(false);
  $('prev').disabled=cur==0;$('next').disabled=cur==ERAS.length-1;
  [...$('eras').children].forEach((b,j)=>b.setAttribute('aria-current',j==cur));

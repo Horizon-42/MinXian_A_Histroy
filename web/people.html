@@ -38,19 +38,19 @@ footer{padding:32px max(2.4vw,16px);font-size:14px;color:var(--jade)}footer p{ma
 <main><div id="list" role="group" aria-label="这一代的人物"></div>
 <article id="art" tabindex="-1" aria-live="polite"><div id="full"><h2 id="name"></h2><p id="rel"></p><p id="src"></p><div id="opts"><button id="trad" aria-pressed="false">看繁体原文</button><button id="note" aria-pressed="false">显示旧注</button></div><div id="text"></div></div><div id="blank" hidden></div></article></main>
 <footer><p>“史书原传”照录古籍，不改写原意。其中的评价与称谓（如“番”“贼”“煽乱”“贞节”）是当时写史者的立场，不代表今天的看法。</p>
-<p>正史据<a href="https://zh.wikisource.org/" style="color:inherit">维基文库</a>点校本。两部岷州志据影印本逐字辨读，标点为今人所加，□ 是看不清的字；尚未经第二人校对，引用前请对照影印本。简体由程序转换，以繁体为准。</p></footer>
+<p>正史据<a href="https://zh.wikisource.org/" style="color:inherit">维基文库</a>点校本。两部岷州志据影印本整理，标点为今人所加，□ 是看不清的字；难免有误，引用前请对照影印本。简体由程序转换，以繁体为准。</p></footer>
 <script src="data.js"></script><script src="people.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`);
-const KIND={old:'史书原传',new:'新撰列传'},WHY={prehistory:'史前没有文字，也就没有传记。',jin:'还没有找到。金代州治迁往今西和县，岷州旧城荒废，记载很少。',republic:'现有的多是今人文章，仍在版权期内，没有转载。',today:'现有的多是今人文章，仍在版权期内，没有转载。'};
+const KIND={old:'史书原传',new:'新撰列传'},WHY={prehistory:'史前没有文字，也就没有传记。',jin:'金代州治迁往今西和县，岷州旧城荒废，史书中暂未见到岷州人物的传记。',republic:'古籍的记载到清代为止，民国人物的传记将收在“新撰列传”。',today:'古籍的记载到清代为止，当代人物的传记将收在“新撰列传”。'};
 let kind='old',era='qing',one=null,trad=false,note=false;
 const of=(k,e)=>PEOPLE.filter(p=>p.kind==k&&p.era==e);
 const para=s=>`<p>${esc(s).replace(/〔[^〔〕]*〕/g,'<small>$&</small>')}</p>`;
 function draw(push=true){
  const here=of(kind,era);if(!here.includes(one))one=here[0]||null;const E=ERAS.find(e=>e.id==era);
  $('kinds').innerHTML=Object.keys(KIND).map(k=>`<button data-k="${k}" aria-pressed="${k==kind}">${KIND[k]} ${PEOPLE.filter(p=>p.kind==k).length}</button>`).join('');
- const box=$('eras'),sx=box.scrollLeft;box.innerHTML=ERAS.map(e=>{const n=of(kind,e.id).length;return`<button data-e="${e.id}" aria-current="${e.id==era}"${n?'':' class="none"'}>${e.n}<i>${n?n+' 篇':'暂缺'}</i></button>`}).join('');box.scrollLeft=sx;
+ const box=$('eras'),sx=box.scrollLeft;box.innerHTML=ERAS.map(e=>{const n=of(kind,e.id).length;return`<button data-e="${e.id}" aria-current="${e.id==era}"${n?'':' class="none"'}>${e.n}<i>${n?n+' 篇':'暂无'}</i></button>`}).join('');box.scrollLeft=sx;
  const b=box.querySelector('[aria-current=true]');if(b.offsetLeft<sx||b.offsetLeft+b.offsetWidth>sx+box.clientWidth)box.scrollLeft=b.offsetLeft-box.clientWidth/2+42;
  $('list').innerHTML=here.map((p,i)=>`<button data-i="${i}" aria-current="${p==one}"><b>${esc(p.name)}</b></button>`).join('');$('list').hidden=!here.length;
  document.querySelector('main').style.gridTemplateColumns=here.length?'':'minmax(0,1fr)';
@@ -59,11 +59,11 @@ function draw(push=true){
   const t=trad&&one.kind=='old',body=one.kind=='old'&&!t?one.sbody:one.body,zan=one.kind=='old'&&!t?one.szan:one.zan,has=[...body,...zan].some(s=>s.includes('〔'));
   $('name').textContent=t?one.title:one.name;$('name').lang=$('text').lang=t?'zh-Hant':'zh-Hans';
   $('rel').textContent=one.rel;
-  $('src').innerHTML=one.kind=='old'?`${E.n}　${one.url?`<a href="${esc(one.url)}">${esc(one.sbook)}</a>`:esc(one.sbook)}${one.scan?'　辨读稿，待校':''}`:`${E.n}　新撰${one.book?'，仿'+esc(one.book):''}`;
+  $('src').innerHTML=one.kind=='old'?`${E.n}　${one.url?`<a href="${esc(one.url)}">${esc(one.sbook)}</a>`:esc(one.sbook)}${one.scan?'　据影印本整理':''}`:`${E.n}　新撰${one.book?'，仿'+esc(one.book):''}`;
   $('trad').hidden=one.kind!='old';$('trad').textContent=trad?'看简体':'看繁体原文';$('trad').setAttribute('aria-pressed',trad);
   $('note').hidden=!has;$('note').textContent=note?'隐藏旧注':'显示旧注';$('note').setAttribute('aria-pressed',note);$('art').classList.toggle('bare',!note);
   $('text').innerHTML=body.map(para).join('')+(zan.length?`<div id="zan">${zan.map(para).join('')}</div>`:'');
- }else $('blank').innerHTML=kind=='old'?`<h2>${E.n}</h2><p>${WHY[era]||'还没有找到现成的传记。'}</p>`:`<h2>${E.n}</h2><p>这一代的新传还没有写成。计划从共和国写起，逐代往前。</p><p>拟用的文体：${E.style}</p>`;
+ }else $('blank').innerHTML=kind=='old'?`<h2>${E.n}</h2><p>${WHY[era]||'这一代暂时没有传记。'}</p>`:`<h2>${E.n}</h2><p>新传正在写作中。</p><p>可以先看“史书原传”里古人留下的记载。</p>`;
  $('back').href='index.html#'+era;document.title=(one?one.name+'，':'')+'岷县人物志';
  if(push)try{history.replaceState(null,'','#'+(kind=='new'?'new/':'')+era+(one&&here[0]!=one?'/'+encodeURIComponent(one.name):''))}catch{}
 }
