@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>岷县史图</title>
+<meta name="claude:search" content="一张可交互的岷县历史地图。用户按十六个时代切换，查看当时的地名、史料原文、人物和写作文体，并把 1702 年的疆域图与今天的地形对照。地图可以缩放拖动，并能切换到全国位置图。画面是深碧色的真实地形浮雕，配朱色标记。又称历史地图、时间轴、地方志可视化。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap">
+<style>
+:root{--deep:#142c2a;--stone:#1f4844;--jade:#a9cdbb;--ink:#f2f7f1;--red:#ff6242;--pale:#d5e4d9;--dark:#10302c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:var(--deep);color:var(--ink);font:16px/1.65 "Noto Sans SC","PingFang SC",sans-serif;overflow-x:clip}
+h1,h2,h3,.place,blockquote{font-family:"Noto Serif SC","Songti SC",serif;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.15;font-weight:900}p{margin:0;max-width:62ch}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+header{display:flex;align-items:baseline;gap:18px;padding:16px max(2.4vw,16px)}
+h1{font-size:30px;font-weight:900;line-height:1.1}header span{color:var(--jade);font-size:14px}
+header button{margin-left:auto;border:1px solid var(--jade);border-radius:4px;padding:0 14px;font-size:14px;white-space:nowrap}
+header button[aria-pressed=true]{background:var(--jade);color:var(--dark)}
+#hero{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);background:var(--stone)}
+.zoom{position:relative;overflow:hidden}.zoom>svg{display:block;width:100%;height:auto;cursor:grab;user-select:none;-webkit-user-select:none}.zoom>svg:active{cursor:grabbing}
+.tools{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}.tools button{min-width:44px;padding:0 12px;border-radius:4px;background:#10302ce6;color:var(--ink);border:1px solid var(--jade);font-size:15px}.tools button:disabled{opacity:.45;cursor:default}
+#scale{position:absolute;left:14px;bottom:14px;border:2px solid var(--ink);border-top:0;height:9px;pointer-events:none}#scale span{position:absolute;bottom:8px;left:0;font-size:13px;white-space:nowrap;text-shadow:0 0 4px #0d2421,0 0 4px #0d2421}
+#where{position:absolute;top:12px;right:12px;width:clamp(112px,25%,230px);padding:6px;border:1px solid var(--jade);border-radius:4px;background:#10302ce6;font-size:14px;line-height:1.4}#where svg{display:block;width:100%;height:auto;margin-bottom:4px}#where:hover,.tools button:hover:enabled{background:#2a5a54}
+.far #where svg{display:none}.far #where{width:auto;padding:0 14px}
+#map text{pointer-events:none;font-family:"Noto Sans SC","PingFang SC",sans-serif;fill:var(--ink);paint-order:stroke;stroke:#0d2421;stroke-linejoin:round}
+#map .name{font-family:"Noto Serif SC","Songti SC",serif;font-weight:900}
+#tell{padding:clamp(20px,2.6vw,40px);display:grid;align-content:center}#story,#whereis{display:grid;gap:14px}[hidden]{display:none!important}
+#tell small{color:var(--jade);font-size:14px}.place{font-size:clamp(38px,4.6vw,64px);font-weight:900;line-height:1.1}
+blockquote{font-size:clamp(19px,1.7vw,24px);line-height:1.6;font-weight:600}
+#tell h3{font-size:20px}#style{border-top:1px solid #4d7b72;padding-top:12px;font-size:15px}
+nav{display:flex;gap:8px}nav button{border:1px solid var(--jade);border-radius:4px;padding:0 18px}nav button:disabled{opacity:.35;cursor:default}
+#eras{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));background:var(--deep)}
+#eras button{padding:12px 4px 14px;border-top:4px solid #35605a;line-height:1.3;font-size:15px;white-space:nowrap}
+#eras i{display:block;font-style:normal;font-size:13px;color:var(--jade)}
+#eras button:hover{background:var(--stone)}#eras [aria-current=true]{border-color:var(--red);background:var(--stone);font-weight:700}
+#old{background:var(--pale);color:var(--dark)}#old .in,#names .in{display:grid;gap:24px}
+#oldb{display:flex;flex-wrap:wrap;gap:8px}#oldb button{border:1px solid var(--dark);border-radius:4px;padding:0 14px}
+#oldb [aria-pressed=true]{background:var(--dark);color:var(--ink)}#oldt{font-size:18px;font-weight:500}
+#names{background:var(--stone)}#rows button{display:grid;grid-template-columns:8.5em minmax(0,1fr) 13em;gap:16px;align-items:center;width:100%;text-align:left;padding:4px 8px}
+#rows button:hover{background:#2a5a54}#rows b{font-family:"Noto Serif SC","Songti SC",serif;font-size:18px}
+#rows span{height:16px;position:relative}#rows span i{position:absolute;inset-block:0;min-width:4px;background:var(--jade)}
+#rows [data-on="1"] span i{background:var(--red)}#rows em{font-style:normal;font-size:14px;color:var(--pale)}
+footer{font-size:14px;color:var(--jade)}footer .in{display:grid;gap:10px}footer a{color:var(--ink)}footer p{max-width:90ch}
+@media(max-width:900px){#hero{grid-template-columns:minmax(0,1fr)}#eras{display:flex;overflow-x:auto}#eras button{flex:0 0 84px}#tell{min-height:400px;align-content:start}}
+@media(max-width:600px){header span{display:none}#rows button{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding-block:8px}#rows span{grid-column:1/-1;grid-row:2;height:12px}#rows em{text-align:right;font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><h1>岷县史图</h1><span>设计原型，史料仍在校核</span><button id="towns" aria-pressed="false">显示今日乡镇</button></header>
+<main>
+<section id="hero" aria-label="历史地图">
+<div class="zoom" id="mapbox"><svg id="map" viewBox="0 0 1450 1019" role="img" aria-label="岷县地形图，洮河自西流入，在县城处折向北"></svg>
+<div id="scale"><span></span></div><button id="where"><svg id="mini" viewBox="0 0 1450 1019" aria-hidden="true"></svg><span id="wheret">岷县在哪里</span></button>
+<div class="tools"><button data-z="2" aria-label="放大地图">放大</button><button data-z=".5" aria-label="缩小地图">缩小</button><button data-z="0">复原</button></div></div>
+<div id="tell" aria-live="polite"><div id="whereis" hidden><small>甘肃省定西市</small><div class="place">岷县</div><p>位于甘肃南部，洮河中游，青藏高原东缘。古称临洮、溢乐、岷州。</p><p>按直线算，在兰州正南约 <b>180</b> 公里，西安正西约 <b>450</b> 公里。</p></div><div id="story"><small id="when"></small><div class="place" id="place"></div><blockquote id="q"></blockquote><small id="src"></small><h3 id="who"></h3><p id="act"></p><p id="style"></p><nav><button id="prev">上一代</button><button id="next">下一代</button></nav></div></div>
+</section>
+<div id="eras" role="group" aria-label="选择时代"></div>
+<section id="old" class="band"><div class="in"><h2>1702 年的岷州，许多地名今天还在</h2>
+<p>这幅疆域图出自康熙《岷州志》卷一。州城居中，洮河从西边流来，绕城向北。点一个地名，在图上找到它；看不清的字可以放大。</p>
+<div id="oldb"></div><p id="oldt" aria-live="polite"></p>
+<div class="zoom" id="oldbox"><svg id="oldmap" viewBox="0 0 1715 1156" role="img" aria-label="康熙《岷州志》疆域图，山川之间标有城、铺、寨、里的名称"><image href="map1702.jpg" width="1715" height="1156"/><circle id="pin" fill="none" stroke="#d93417"/></svg>
+<div class="tools"><button data-z="2" aria-label="放大疆域图">放大</button><button data-z=".5" aria-label="缩小疆域图">缩小</button><button data-z="0">复原</button></div></div></div></section>
+<section id="names" class="band"><div class="in"><h2>同一座城，两千三百年里反复改名</h2><p>色条按年代长短绘制，朱色是上方地图正在看的时代。点一行，回到那个时代。</p><div id="rows"></div></div></section>
+</main>
+<footer class="band"><div class="in"><p>县界与乡镇为今天的位置，不代表历史辖境。标“约”的地点按史书里程或地名推算，并非实测。引文转为简体，个别年份另有异说。</p>
+<p>地形：<a href="https://registry.opendata.aws/terrain-tiles/">AWS Terrain Tiles</a>。河流与乡镇：© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 贡献者。县界与省界：<a href="https://datav.aliyun.com/portal/school/atlas/area_selector">DataV.GeoAtlas</a>。</p>
+<p>疆域图：<a href="https://commons.wikimedia.org/wiki/File:UW-DS793.M5_M5_%E5%B2%B7%E5%B7%9E%E5%BF%9720%E5%8D%B7.pdf">华盛顿大学图书馆藏本</a>，约瑟夫·洛克旧藏，公有领域。史书原文：<a href="https://zh.wikisource.org/">维基文库</a>。</p></div></footer>
+<script src="geo.js"></script><script src="china.js"></script><script src="data.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),svg=$('map');let cur=15,towns=false,far=false;
+const china=()=>`<rect width="1450" height="1019" fill="#142c2a"/><path d="${CHINA.others}" fill="#35645c" stroke="#142c2a" stroke-width="1.2"/><path d="${CHINA.dashes}" fill="#a9cdbb" stroke="#a9cdbb" stroke-width="2.5"/><path d="${CHINA.gansu}" fill="#a9cdbb"/>`;
+// 通用缩放：按钮、双指、Ctrl/⌘+滚轮、双击、拖动
+function zoomer(svg,W,H,max,cb,home){
+ const v={x:0,y:0,w:W},pts=new Map(),box=svg.parentNode,cl=(a,b,c)=>Math.max(b,Math.min(c,a));
+ const set=()=>{v.x=cl(v.x,0,W-v.w);v.y=cl(v.y,0,H-v.w*H/W);svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.w*H/W}`);svg.style.touchAction=v.w<W?'none':'pan-y';const[a,b,c]=box.querySelectorAll('.tools button');a.disabled=v.w<=W/max+.01;b.disabled=c.disabled=v.w>=W;cb(v)};
+ const zoom=(f,cx=.5,cy=.5)=>{const n=cl(v.w/f,W/max,W);v.x+=(v.w-n)*cx;v.y+=(v.w-n)*cy*H/W;v.w=n;set()};
+ const at=(x,y)=>{const r=svg.getBoundingClientRect();return[(x-r.left)/r.width,(y-r.top)/r.height]};
+ const two=()=>{const[a,b]=[...pts.values()];return[Math.hypot(a[0]-b[0],a[1]-b[1]),(a[0]+b[0])/2,(a[1]+b[1])/2]};
+ svg.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoom(Math.exp(-cl(e.deltaY,-60,60)*.01),...at(e.clientX,e.clientY))},{passive:false});
+ svg.addEventListener('dblclick',e=>zoom(2,...at(e.clientX,e.clientY)));
+ svg.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);svg.setPointerCapture(e.pointerId)});
+ svg.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const old=pts.size==2&&two(),k=v.w/svg.clientWidth;pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(old){const n=two();v.x-=(n[1]-old[1])*k;v.y-=(n[2]-old[2])*k;zoom(n[0]/(old[0]||1),...at(n[1],n[2]))}else if(pts.size==1&&v.w<W){v.x-=(e.clientX-p[0])*k;v.y-=(e.clientY-p[1])*k;set()}});
+ for(const n of['pointerup','pointercancel'])svg.addEventListener(n,e=>pts.delete(e.pointerId));
+ box.querySelector('.tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(+b.dataset.z){const full=v.w>=W;zoom(+b.dataset.z);if(full){const[x,y]=home();v.x=x-v.w/2;v.y=y-v.w*H/W/2;set()}}else{v.w=W;set()}});
+ return{v,set,reset(){v.w=W;set()},to(x,y){if(v.w<W){v.x=x-v.w/2;v.y=y-v.w*H/W/2}set()}};
+}
+const yr=v=>v<0?'前 '+-v:v;
+svg.innerHTML=`<g id="near"><image href="relief.jpg" width="1450" height="1019"/><image id="hi" width="1450" height="1019"/><path d="${GEO.rivers}" fill="none" stroke="#8fc6c4" vector-effect="non-scaling-stroke" stroke-width="1" opacity=".45"/><path d="${GEO.tao}" fill="none" stroke="#bff0ea" vector-effect="non-scaling-stroke" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="${GEO.county}" fill="none" stroke="#f2f7f1" stroke-width="1.6" opacity=".7" vector-effect="non-scaling-stroke"/></g><g id="far" display="none">${china()}</g><g id="over"></g>`;
+$('mini').innerHTML=china()+`<circle cx="${CHINA.min[0]}" cy="${CHINA.min[1]}" r="38" fill="#ff6242" stroke="#f2f7f1" stroke-width="10"/>`;
+const label=(x,y,t,s,k,c='',a='start')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}" font-size="${s*k}" stroke-width="${3.5*k}">${t}</text>`;
+function scale(k){const per=k*(far?1/CHINA.perKm:133.2/1450),n=[1,2,5,10,20,50,100,200,500,1000,2000].findLast(d=>d/per<=110)||1;$('scale').style.width=n/per+'px';$('scale').firstChild.textContent=n+' 公里'}
+function wide(k){
+ const[x,y]=CHINA.min;let h='';
+ for(const[n,a,b]of CHINA.cities){const link=n=='兰州'||n=='西安',left=n=='西宁'||n=='成都';if(link)h+=`<path d="M${x},${y}L${a},${b}" stroke="#ff6242" stroke-width="${2*k}" stroke-dasharray="${5*k} ${4*k}"/>`;h+=`<circle cx="${a}" cy="${b}" r="${3.5*k}" fill="#f2f7f1" stroke="#0d2421" stroke-width="${k}"/>`+label(a+(left?-7:7)*k,b+(n=='兰州'?-6:n=='成都'?16:5)*k,n,14,k,'',left?'end':'start')}
+ return h+`<circle cx="${x}" cy="${y}" r="${7*k}" fill="#ff6242" stroke="#f2f7f1" stroke-width="${2.5*k}"/>`+label(x-13*k,y+15*k,'岷县',22,k,'name','end');
+}
+function draw(){
+ const e=ERAS[cur],k=mz.v.w/(svg.clientWidth||900),r=6*k,[cx,cy]=CITY;let h='';scale(k);if(mz.v.w<900&&!$('hi').hasAttribute('href'))$('hi').setAttribute('href','relief-hi.jpg');
+ if(far)return $('over').innerHTML=wide(k);
+ h+=label(215,150,'洮河',14,k);
+ if(towns||mz.v.w<700)for(const[n,x,y]of GEO.towns)h+=`<circle cx="${x}" cy="${y}" r="${2.5*k}" fill="#f2f7f1"/>`+label(x+6*k,y+4*k,n.replace(/[镇乡]$/,''),13,k);
+ if(e.quake)for(const q of[40,85,140])h+=`<circle cx="600" cy="438" r="${q}" fill="none" stroke="#ff6242" stroke-width="${2*k}" opacity="${1-q/190}"/>`;
+ if(e.route)h+=`<path d="${e.route}" fill="none" stroke="#ff6242" stroke-width="${3*k}" stroke-dasharray="${8*k} ${6*k}"/>`;
+ for(const[x,y,t,g]of e.marks){const s=(g?'约 · ':'')+t,right=x>1050;h+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${g?'#142c2a':'#ff6242'}" stroke="#ff6242" stroke-width="${2.5*k}"/>`+(Math.hypot(x-cx,y-cy)<150&&x<=cx?label(x-11*k,y+(y>cy?22*k:-8*k),s,15,k,'','end'):label(x+(right?-11:11)*k,y+(y>960?-10*k:5*k),s,15,k,'',right?'end':'start'));}
+ h+=`<rect x="${cx-7*k}" y="${cy-7*k}" width="${14*k}" height="${14*k}" fill="#ff6242" stroke="#f2f7f1" stroke-width="${2.5*k}"/>`+label(cx+14*k,cy+22*k,e.place,26,k,'name');
+ $('over').innerHTML=h;
+}
+function show(i,push=true){
+ cur=Math.max(0,Math.min(ERAS.length-1,i));const e=ERAS[cur];
+ $('when').textContent=`${e.n}，自${/^\d/.test(e.y)?" ":""}${e.y} 年起`;$('place').textContent=e.place;
+ $('q').textContent=e.q?`“${e.q}”`:e.src;$('src').textContent=e.q?e.src:'据新闻与百科整理，待核';
+ $('who').textContent=e.who;$('act').textContent=e.act;$('style').textContent='这一卷的文体：'+e.style;
+ if(far)locate(false);
+ $('prev').disabled=cur==0;$('next').disabled=cur==ERAS.length-1;
+ [...$('eras').children].forEach((b,j)=>b.setAttribute('aria-current',j==cur));
+ const b=$('eras').children[cur],box=$('eras');box.scrollLeft=b.offsetLeft-box.offsetLeft-box.clientWidth/2+b.clientWidth/2;
+ [...$('rows').children].forEach((b,j)=>b.dataset.on=(NAMES[j][4]==e.id||(e.id=='republic'&&NAMES[j][4]=='today')||(['qin','three-kingdoms'].includes(e.id)&&j==0)||(e.id=='sui'&&j==1))?1:0);
+ if(push)try{history.replaceState(null,'','#'+e.id)}catch{}
+ draw();
+}
+function locate(on){far=on;$('near').setAttribute('display',on?'none':'');$('far').setAttribute('display',on?'':'none');$('mapbox').classList.toggle('far',on);$('wheret').textContent=on?'返回岷县地图':'岷县在哪里';$('whereis').hidden=!on;$('story').hidden=on;mz.reset()}
+$('where').onclick=()=>locate(!far);
+const mz=zoomer(svg,1450,1019,8,draw,()=>far?CHINA.min:CITY),oz=zoomer($('oldmap'),1715,1156,5,v=>{const k=v.w/($('oldmap').clientWidth||900);$('pin').setAttribute('r',44);$('pin').setAttribute('stroke-width',4*k)},()=>[+$('pin').getAttribute('cx'),+$('pin').getAttribute('cy')]);
+$('eras').innerHTML=ERAS.map(e=>`<button>${e.n}<i>${e.y}</i></button>`).join('');
+const A=-280,Z=2026;
+$('rows').innerHTML=NAMES.map(([n,a,b,t])=>`<button><b>${n}</b><span><i style="left:${(a-A)/(Z-A)*100}%;width:${(b-a)/(Z-A)*100}%"></i></span><em>${yr(a)}—${b==2026?'今':b}　${t}</em></button>`).join('');
+$('oldb').innerHTML=OLD.map(o=>`<button aria-pressed="false">${o[0]}</button>`).join('');
+const pick=i=>{const o=OLD[i];const x=o[1]*17.15,y=o[2]*11.56;$('pin').setAttribute('cx',x);$('pin').setAttribute('cy',y);oz.to(x,y);$('oldt').textContent=`${o[0]}：${o[3]}`;[...$('oldb').children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i))};
+const at=(el,f)=>el.addEventListener('click',e=>{const b=e.target.closest('button');if(b)f([...el.children].indexOf(b))});
+at($('eras'),show);at($('oldb'),pick);
+at($('rows'),i=>{show(ERAS.findIndex(e=>e.id==NAMES[i][4]));$('hero').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
+$('towns').onclick=()=>{towns=!towns;$('towns').setAttribute('aria-pressed',towns);$('towns').textContent=towns?'隐藏今日乡镇':'显示今日乡镇';draw()};
+addEventListener('keydown',e=>{if(e.key=='ArrowLeft')show(cur-1);if(e.key=='ArrowRight')show(cur+1)});
+const go=()=>{const i=ERAS.findIndex(e=>'#'+e.id==location.hash);show(i<0?9:i,i>=0)};
+addEventListener('hashchange',go);pick(1);go();
+mz.set();const ro=new ResizeObserver(()=>{draw();oz.set()});ro.observe(svg);ro.observe($('oldmap'));
+}
+</script></body></html>
