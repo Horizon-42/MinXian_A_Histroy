@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""把 00_总资料/人口 的两张表变成网站用的 web/population.js。只用标准库；数据有错就停下。"""
+import csv, json, re, sys
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent; D = ROOT / '00_总资料/人口'
+rows = lambda n: list(csv.DictReader(open(D / n, encoding='utf-8')))
+num = lambda s: int(s) if s else None
+bad, hist, last = [], [], -999
+eras = set(re.findall(r"\bid:'([a-z-]+)'", (ROOT / 'web/data.js').read_text(encoding='utf-8')))
+for r in rows('历代户口.csv'):
+    y, hu, kou, n = int(r['年']), num(r['户']), num(r['口']), num(r['县数'])
+    if y < last: bad.append(f'{r["年份写法"]}：年份没有按先后排')
+    if eras and r['时代'] not in eras: bad.append(f'{r["年份写法"]}：时代代号 {r["时代"]} 不存在')
+    if r['画法'] not in ('实', '均', '表'): bad.append(f'{r["年份写法"]}：画法只能填 实、均、表')
+    if r['画法'] != '表' and not kou: bad.append(f'{r["年份写法"]}：要画的行必须有口数')
+    if r['画法'] == '均' and not n: bad.append(f'{r["年份写法"]}：按县平均要填县数')
+    if not r['出处'] or not r['链接'].startswith('https://'): bad.append(f'{r["年份写法"]}：缺出处或链接')
+    last = y
+    v = None if bad or r['画法'] == '表' else kou if r['画法'] == '实' else round(kou / n)
+    hist.append([y, r['年份写法'], r['时代'], r['范围'], hu, kou, v, r['画法'] == '均', r['说明'], r['出处'], r['链接']])
+towns = {r['乡镇']: [int(r['2010年普查']), int(r['2020年普查'])] for r in rows('乡镇人口.csv')}
+names = [t[0] for t in json.loads((ROOT / '00_总资料/人文图/底图/界线.json').read_text(encoding='utf-8'))['towns']]
+if set(names) != set(towns): bad.append(f'乡镇名对不上：{set(names) ^ set(towns)}')
+for i, y in enumerate((2010, 2020)):
+    s = sum(t[i] for t in towns.values()); c = next((h[5] for h in hist if h[0] == y), None)
+    if s != c: bad.append(f'{y} 年乡镇合计 {s}，与全县 {c} 不符')
+if bad: sys.exit('\n'.join(bad))
+js = dict(ensure_ascii=False, separators=(',', ':'))
+(ROOT / 'web/population.js').write_text('// 由 tools/build_population.py 生成，不要手改\nconst POPH=' + json.dumps(hist, **js) + ';\nconst POPT=' + json.dumps(towns, **js) + ';\n', encoding='utf-8')
+print('历代', len(hist), '条，其中画在图上', sum(h[6] is not None for h in hist), '条；乡镇', len(towns))
