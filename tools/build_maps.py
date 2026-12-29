@@ -191,7 +191,8 @@ for n, tone, area, rings in border['towns']:
             if any(inside(p[2], p[3], g) for g in rings): hist.setdefault(e, []).append([p[1], i])
     cx, cy = P['县政府']; far = math.hypot(x - cx, y - cy) * KM
     towns.append([n, round(x, 1), round(y, 1), tone, area, round(far), ''.join(path_d(rdp(g, .4)) + 'Z' for g in rings), hist])
-river_names = {n: path_d(p if p[0][0] < p[-1][0] else p[::-1]) for n, p in border['rivers'].items() if n in ('岷江', '迭藏河', '漳河', '榜沙河', '耳阳河', '燕子河', '龙川河', '白龙江')}
+# 河名顺着拉平后的河道写，弯太多字会挤在一起
+river_names = {n: path_d(rdp(chaikin(rdp(p if p[0][0] < p[-1][0] else p[::-1], 14), 3), .3)) for n, p in border['rivers'].items() if n in ('岷江', '迭藏河', '漳河', '榜沙河', '耳阳河', '燕子河', '龙川河', '白龙江')}
 near = ''.join(path_d(rdp(p, .8)) for p in border['near'])
 
 # ---------- 今天的路 ----------

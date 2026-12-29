@@ -139,7 +139,7 @@ function human(k){
  return h+t;
 }
 // 河名沿着河写
-function rivers(k,box=[]){let h='';for(const[n,id,at]of[['洮河','tao1','50%'],['岷江','岷江','55%'],['迭藏河','迭藏河','55%'],['漳河','漳河','50%'],['榜沙河','榜沙河','50%']])if($('rv-'+id)&&(mz.v.w<900||!['岷江','迭藏河'].includes(n)))h+=`<text class="river" font-size="${13*k}" letter-spacing="${5*k}" dy="${-5*k}" stroke-width="${3*k}"><textPath href="#rv-${id}" startOffset="${at}" text-anchor="middle">${n}</textPath></text>`;$('water').innerHTML=h}
+function rivers(k,box=[]){let h='';for(const[n,id,at]of[['洮河','tao1','50%'],['岷江','岷江','55%'],['迭藏河','迭藏河','55%'],['漳河','漳河','24%'],['榜沙河','榜沙河','50%']])if($('rv-'+id)&&(mz.v.w<900||!['岷江','迭藏河'].includes(n)))h+=`<text class="river" font-size="${13*k}" letter-spacing="${5*k}" dy="${-5*k}" stroke-width="${3*k}"><textPath href="#rv-${id}" startOffset="${at}" text-anchor="middle">${n}</textPath></text>`;$('water').innerHTML=h}
 const src=a=>a.map(c=>`<a href="${HSRC[c][1]}">${HSRC[c][0]}</a>`).join('；');
 const icon=(w,b)=>`<svg width="${w}" height="22" viewBox="${-w/2} -11 ${w} 22" aria-hidden="true">${b}</svg>`;
 function key(){
