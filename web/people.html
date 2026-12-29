@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>岷县人物志</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;900&display=swap">
+<style>
+:root{--deep:#142c2a;--stone:#1f4844;--jade:#a9cdbb;--ink:#f2f7f1;--red:#ff6242;--pale:#d5e4d9;--dark:#10302c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:var(--deep);color:var(--ink);font:16px/1.65 "Noto Sans SC","PingFang SC",sans-serif;overflow-x:clip}
+h1,h2,#list b{font-family:"Noto Serif SC","Songti SC",serif;margin:0;text-wrap:balance}p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding:14px max(2.4vw,16px)}
+h1{font-size:30px;font-weight:900;line-height:1.1}
+#kinds{display:flex;gap:8px}#kinds button{padding:0 16px;border:1px solid var(--jade);border-radius:4px;white-space:nowrap}
+#kinds [aria-pressed=true]{background:var(--jade);color:var(--dark);font-weight:700}
+header a{margin-left:auto;color:var(--ink);display:inline-flex;align-items:center;min-height:44px}
+#eras{display:grid;grid-template-columns:repeat(16,minmax(0,1fr))}
+#eras button{padding:12px 4px 14px;border-top:4px solid #35605a;line-height:1.3;font-size:15px;white-space:nowrap}
+#eras i{display:block;font-style:normal;font-size:13px;color:var(--jade)}#eras .none{color:#b4c9c0}
+#eras button:hover{background:var(--stone)}#eras [aria-current=true]{border-color:var(--red);background:var(--stone);font-weight:700;color:var(--ink)}
+main{display:grid;grid-template-columns:minmax(200px,270px) minmax(0,1fr);background:var(--stone);min-height:70vh}
+#list{padding:24px 0 40px max(2.4vw,16px)}#list button{display:block;width:100%;text-align:left;padding:9px 14px;border-radius:4px 0 0 4px;line-height:1.35}
+#list b{font-size:18px;font-weight:600}#list button:hover{background:#2a5a54}#list [aria-current=true]{background:var(--pale);color:var(--dark)}
+article{background:var(--pale);color:var(--dark);padding:clamp(24px,4vw,60px) clamp(16px,5vw,84px) 80px;scroll-margin-top:0}
+article>*{max-width:40em}
+h2{font-size:clamp(34px,4.4vw,58px);font-weight:900;line-height:1.15}
+#rel{font-size:18px;margin-top:12px}#src{font-size:14px;margin-top:8px}#src a{color:inherit}
+#opts{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 28px}#opts button{border:1px solid var(--dark);border-radius:4px;padding:0 14px;font-size:15px}#opts [aria-pressed=true]{background:var(--dark);color:var(--ink)}
+#text{font:400 20px/2 "Noto Serif SC","Songti SC",serif;text-align:justify;overflow-wrap:anywhere}#text p{text-indent:2em;margin-bottom:.7em}
+#text small{font:14px/1.7 "Noto Sans SC","PingFang SC",sans-serif;color:#3c5d56}.bare #text small{display:none}
+#zan{margin-top:28px;background:#bfd6c8;border-radius:4px;padding:14px 20px 4px}
+#blank{font-size:20px;line-height:1.9}#blank h2{margin-bottom:18px}#blank p+p{margin-top:14px}
+footer{padding:32px max(2.4vw,16px);font-size:14px;color:var(--jade)}footer p{max-width:90ch}footer p+p{margin-top:8px}
+@media(max-width:900px){#eras{display:flex;overflow-x:auto}#eras button{flex:0 0 84px}main{grid-template-columns:minmax(0,1fr)}#list{display:flex;flex-wrap:wrap;gap:6px;padding:16px}#list button{width:auto;border:1px solid #4d7b72;border-radius:4px;padding:8px 12px}#list b{font-size:16px}#text{font-size:18px;line-height:1.9}}
+</style></head><body>
+<header><h1>岷县人物志</h1><div id="kinds" role="group" aria-label="选择板块"></div><a href="index.html" id="back">回到历史地图</a></header>
+<div id="eras" role="group" aria-label="选择时代"></div>
+<main><div id="list" role="group" aria-label="这一代的人物"></div>
+<article id="art" tabindex="-1" aria-live="polite"><div id="full"><h2 id="name"></h2><p id="rel"></p><p id="src"></p><div id="opts"><button id="trad" aria-pressed="false">看繁体原文</button><button id="note" aria-pressed="false">显示旧注</button></div><div id="text"></div></div><div id="blank" hidden></div></article></main>
+<footer><p>“史书原传”照录古籍，不改写原意。其中的评价与称谓（如“番”“贼”“煽乱”“贞节”）是当时写史者的立场，不代表今天的看法。</p>
+<p>正史据<a href="https://zh.wikisource.org/" style="color:inherit">维基文库</a>点校本。两部岷州志据影印本逐字辨读，标点为今人所加，□ 是看不清的字；尚未经第二人校对，引用前请对照影印本。简体由程序转换，以繁体为准。</p></footer>
+<script src="data.js"></script><script src="people.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`);
+const KIND={old:'史书原传',new:'新撰列传'},WHY={prehistory:'史前没有文字，也就没有传记。',jin:'还没有找到。金代州治迁往今西和县，岷州旧城荒废，记载很少。',republic:'现有的多是今人文章，仍在版权期内，没有转载。',today:'现有的多是今人文章，仍在版权期内，没有转载。'};
+let kind='old',era='qing',one=null,trad=false,note=false;
+const of=(k,e)=>PEOPLE.filter(p=>p.kind==k&&p.era==e);
+const para=s=>`<p>${esc(s).replace(/〔[^〔〕]*〕/g,'<small>$&</small>')}</p>`;
+function draw(push=true){
+ const here=of(kind,era);if(!here.includes(one))one=here[0]||null;const E=ERAS.find(e=>e.id==era);
+ $('kinds').innerHTML=Object.keys(KIND).map(k=>`<button data-k="${k}" aria-pressed="${k==kind}">${KIND[k]} ${PEOPLE.filter(p=>p.kind==k).length}</button>`).join('');
+ const box=$('eras'),sx=box.scrollLeft;box.innerHTML=ERAS.map(e=>{const n=of(kind,e.id).length;return`<button data-e="${e.id}" aria-current="${e.id==era}"${n?'':' class="none"'}>${e.n}<i>${n?n+' 篇':'暂缺'}</i></button>`}).join('');box.scrollLeft=sx;
+ const b=box.querySelector('[aria-current=true]');if(b.offsetLeft<sx||b.offsetLeft+b.offsetWidth>sx+box.clientWidth)box.scrollLeft=b.offsetLeft-box.clientWidth/2+42;
+ $('list').innerHTML=here.map((p,i)=>`<button data-i="${i}" aria-current="${p==one}"><b>${esc(p.name)}</b></button>`).join('');$('list').hidden=!here.length;
+ document.querySelector('main').style.gridTemplateColumns=here.length?'':'minmax(0,1fr)';
+ $('full').hidden=!one;$('blank').hidden=!!one;
+ if(one){
+  const t=trad&&one.kind=='old',body=one.kind=='old'&&!t?one.sbody:one.body,zan=one.kind=='old'&&!t?one.szan:one.zan,has=[...body,...zan].some(s=>s.includes('〔'));
+  $('name').textContent=t?one.title:one.name;$('name').lang=$('text').lang=t?'zh-Hant':'zh-Hans';
+  $('rel').textContent=one.rel;
+  $('src').innerHTML=one.kind=='old'?`${E.n}　${one.url?`<a href="${esc(one.url)}">${esc(one.sbook)}</a>`:esc(one.sbook)}${one.scan?'　辨读稿，待校':''}`:`${E.n}　新撰${one.book?'，仿'+esc(one.book):''}`;
+  $('trad').hidden=one.kind!='old';$('trad').textContent=trad?'看简体':'看繁体原文';$('trad').setAttribute('aria-pressed',trad);
+  $('note').hidden=!has;$('note').textContent=note?'隐藏旧注':'显示旧注';$('note').setAttribute('aria-pressed',note);$('art').classList.toggle('bare',!note);
+  $('text').innerHTML=body.map(para).join('')+(zan.length?`<div id="zan">${zan.map(para).join('')}</div>`:'');
+ }else $('blank').innerHTML=kind=='old'?`<h2>${E.n}</h2><p>${WHY[era]||'还没有找到现成的传记。'}</p>`:`<h2>${E.n}</h2><p>这一代的新传还没有写成。计划从共和国写起，逐代往前。</p><p>拟用的文体：${E.style}</p>`;
+ $('back').href='index.html#'+era;document.title=(one?one.name+'，':'')+'岷县人物志';
+ if(push)try{history.replaceState(null,'','#'+(kind=='new'?'new/':'')+era+(one&&here[0]!=one?'/'+encodeURIComponent(one.name):''))}catch{}
+}
+const on=(id,f)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)f(b)});
+const refocus=q=>document.querySelector(q)?.focus({preventScroll:true});
+on('kinds',b=>{kind=b.dataset.k;draw();refocus('#kinds [aria-pressed=true]')});
+on('eras',b=>{era=b.dataset.e;draw();refocus('#eras [aria-current=true]')});
+on('list',b=>{one=of(kind,era)[b.dataset.i];draw();refocus('#list [aria-current=true]');
+ if(matchMedia('(max-width:900px)').matches||$('art').getBoundingClientRect().top<0)$('art').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+$('trad').onclick=()=>{trad=!trad;draw(false)};$('note').onclick=()=>{note=!note;draw(false)};
+const go=()=>{const a=location.hash.slice(1).split('/');kind=a[0]=='new'?(a.shift(),'new'):'old';if(ERAS.some(e=>e.id==a[0]))era=a[0];let n=a[1]||'';try{n=decodeURIComponent(n)}catch{}one=of(kind,era).find(p=>p.name==n)||null;draw(false)};
+addEventListener('hashchange',go);go();
+}
+</script></body></html>

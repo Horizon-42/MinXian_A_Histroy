@@ -14,7 +14,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 .band{padding:clamp(40px,6vw,80px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
 header{display:flex;align-items:baseline;gap:18px;padding:16px max(2.4vw,16px)}
 h1{font-size:30px;font-weight:900;line-height:1.1}header span{color:var(--jade);font-size:14px}
-header button{margin-left:auto;border:1px solid var(--jade);border-radius:4px;padding:0 14px;font-size:14px;white-space:nowrap}
+header a,#bio{color:var(--ink);display:inline-flex;align-items:center;min-height:44px}header a{margin-left:auto;white-space:nowrap}#bio{justify-self:start;font-weight:700}
+header button{border:1px solid var(--jade);border-radius:4px;padding:0 14px;font-size:14px;white-space:nowrap}
 header button[aria-pressed=true]{background:var(--jade);color:var(--dark)}
 #hero{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);background:var(--stone)}
 .zoom{position:relative;overflow:hidden}.zoom>svg{display:block;width:100%;height:auto;cursor:grab;user-select:none;-webkit-user-select:none}.zoom>svg:active{cursor:grabbing}
@@ -45,13 +46,13 @@ footer{font-size:14px;color:var(--jade)}footer .in{display:grid;gap:10px}footer 
 @media(max-width:600px){header span{display:none}#rows button{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding-block:8px}#rows span{grid-column:1/-1;grid-row:2;height:12px}#rows em{text-align:right;font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><h1>岷县史图</h1><span>设计原型，史料仍在校核</span><button id="towns" aria-pressed="false">显示今日乡镇</button></header>
+<header><h1>岷县史图</h1><span>设计原型，史料仍在校核</span><a href="people.html">人物志</a><button id="towns" aria-pressed="false">显示今日乡镇</button></header>
 <main>
 <section id="hero" aria-label="历史地图">
 <div class="zoom" id="mapbox"><svg id="map" viewBox="0 0 1450 1019" role="img" aria-label="岷县地形图，洮河自西流入，在县城处折向北"></svg>
 <div id="scale"><span></span></div><button id="where"><svg id="mini" viewBox="0 0 1450 1019" aria-hidden="true"></svg><span id="wheret">岷县在哪里</span></button>
 <div class="tools"><button data-z="2" aria-label="放大地图">放大</button><button data-z=".5" aria-label="缩小地图">缩小</button><button data-z="0">复原</button></div></div>
-<div id="tell" aria-live="polite"><div id="whereis" hidden><small>甘肃省定西市</small><div class="place">岷县</div><p>位于甘肃南部，洮河中游，青藏高原东缘。古称临洮、溢乐、岷州。</p><p>按直线算，在兰州正南约 <b>180</b> 公里，西安正西约 <b>450</b> 公里。</p></div><div id="story"><small id="when"></small><div class="place" id="place"></div><blockquote id="q"></blockquote><small id="src"></small><h3 id="who"></h3><p id="act"></p><p id="style"></p><nav><button id="prev">上一代</button><button id="next">下一代</button></nav></div></div>
+<div id="tell" aria-live="polite"><div id="whereis" hidden><small>甘肃省定西市</small><div class="place">岷县</div><p>位于甘肃南部，洮河中游，青藏高原东缘。古称临洮、溢乐、岷州。</p><p>按直线算，在兰州正南约 <b>180</b> 公里，西安正西约 <b>450</b> 公里。</p></div><div id="story"><small id="when"></small><div class="place" id="place"></div><blockquote id="q"></blockquote><small id="src"></small><h3 id="who"></h3><p id="act"></p><p id="style"></p><a id="bio"></a><nav><button id="prev">上一代</button><button id="next">下一代</button></nav></div></div>
 </section>
 <div id="eras" role="group" aria-label="选择时代"></div>
 <section id="old" class="band"><div class="in"><h2>1702 年的岷州，许多地名今天还在</h2>
@@ -64,7 +65,7 @@ footer{font-size:14px;color:var(--jade)}footer .in{display:grid;gap:10px}footer 
 <footer class="band"><div class="in"><p>县界与乡镇为今天的位置，不代表历史辖境。标“约”的地点按史书里程或地名推算，并非实测。引文转为简体，个别年份另有异说。</p>
 <p>地形：<a href="https://registry.opendata.aws/terrain-tiles/">AWS Terrain Tiles</a>。河流与乡镇：© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 贡献者。县界与省界：<a href="https://datav.aliyun.com/portal/school/atlas/area_selector">DataV.GeoAtlas</a>。</p>
 <p>疆域图：<a href="https://commons.wikimedia.org/wiki/File:UW-DS793.M5_M5_%E5%B2%B7%E5%B7%9E%E5%BF%9720%E5%8D%B7.pdf">华盛顿大学图书馆藏本</a>，约瑟夫·洛克旧藏，公有领域。史书原文：<a href="https://zh.wikisource.org/">维基文库</a>。</p></div></footer>
-<script src="geo.js"></script><script src="china.js"></script><script src="data.js"></script>
+<script src="geo.js"></script><script src="china.js"></script><script src="data.js"></script><script src="people-count.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),svg=$('map');let cur=15,towns=false,far=false;
@@ -111,6 +112,7 @@ function show(i,push=true){
  $('when').textContent=`${e.n}，自${/^\d/.test(e.y)?" ":""}${e.y} 年起`;$('place').textContent=e.place;
  $('q').textContent=e.q?`“${e.q}”`:e.src;$('src').textContent=e.q?e.src:'据新闻与百科整理，待核';
  $('who').textContent=e.who;$('act').textContent=e.act;$('style').textContent='这一卷的文体：'+e.style;
+ const n=PCOUNT[e.id];$('bio').href='people.html#'+(n&&!n.old?'new/':'')+e.id;$('bio').textContent=n?`读这一代的 ${n.old+n.new} 篇人物传`:'人物志（这一代暂缺）';
  if(far)locate(false);
  $('prev').disabled=cur==0;$('next').disabled=cur==ERAS.length-1;
  [...$('eras').children].forEach((b,j)=>b.setAttribute('aria-current',j==cur));
