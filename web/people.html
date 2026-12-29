@@ -63,7 +63,7 @@ function draw(push=true){
   $('trad').hidden=one.kind!='old';$('trad').textContent=trad?'看简体':'看繁体原文';$('trad').setAttribute('aria-pressed',trad);
   $('note').hidden=!has;$('note').textContent=note?'隐藏旧注':'显示旧注';$('note').setAttribute('aria-pressed',note);$('art').classList.toggle('bare',!note);
   $('text').innerHTML=body.map(para).join('')+(zan.length?`<div id="zan">${zan.map(para).join('')}</div>`:'');
- }else $('blank').innerHTML=kind=='old'?`<h2>${E.n}</h2><p>${WHY[era]||'这一代暂时没有传记。'}</p>`:`<h2>${E.n}</h2><p>新传正在写作中。</p><p>可以先看“史书原传”里古人留下的记载。</p>`;
+ }else $('blank').innerHTML=kind=='old'?`<h2>${E.n}</h2><p>${WHY[era]||'这一代暂时没有传记。'}</p>`:`<h2>${E.n}</h2><p>这个时代的文体：${E.form[0]}。${E.form[1]}</p><p>这一代的新传会用这样的笔调来写，正在写作中。</p>`;
  $('back').href='index.html#'+era;document.title=(one?one.name+'，':'')+'岷县人物志';
  if(push)try{history.replaceState(null,'','#'+(kind=='new'?'new/':'')+era+(one&&here[0]!=one?'/'+encodeURIComponent(one.name):''))}catch{}
 }
