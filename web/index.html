@@ -15,8 +15,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 header{display:flex;align-items:center;gap:8px 18px;padding:10px max(1.6vw,16px)}
 h1{font-size:30px;font-weight:900;line-height:1.1}
 header a,#bio{color:var(--ink);display:inline-flex;align-items:center;min-height:44px}header a{white-space:nowrap}#bar+a{margin-left:auto}#bio{justify-self:start;font-weight:700}
-/* 宽屏：第一屏正好装下页头、地图、图例和时代条，地图的大小由窗口高度决定 */
-#hero{display:grid;grid-template-columns:min(60vw,max(420px,(100vh - 130px)*1.423)) 136px minmax(0,1fr);background:var(--stone)}#hero.far{grid-template-columns:min(60vw,max(420px,(100vh - 130px)*1.423)) minmax(0,1fr)}
+/* 宽屏：页头、地图、时代条正好占满一个窗口，--h 是中间这一段的高度。窗口偏扁时图例竖排在地图右边，偏方时横排在地图下面 */
+#hero{display:grid;background:var(--stone)}
+@media(min-width:1121px) and (min-aspect-ratio:29/20){:root{--h:max(440px,100vh - 123px)}header{height:66px}#eras{height:57px}#hero{height:var(--h);grid-template-columns:min(100vw - 536px,var(--h)*1.423) 136px minmax(0,1fr)}#hero.far{grid-template-columns:min(100vw - 536px,var(--h)*1.423) minmax(0,1fr)}#hero #mapbox,#hero #map{height:100%}#story .place{font-size:clamp(32px,min(3.2vw,7vh),60px)}}
 .zoom{position:relative;overflow:hidden;align-self:start}.zoom>svg{display:block;width:100%;height:auto;cursor:grab;user-select:none;-webkit-user-select:none}.zoom>svg:active{cursor:grabbing}
 .tools{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}.tools button{min-width:44px;padding:0 12px;border-radius:4px;background:#10302ce6;color:var(--ink);border:1px solid var(--jade);font-size:15px}.tools button:disabled{opacity:.45;cursor:default}
 #scale{position:absolute;left:14px;bottom:14px;border:2px solid var(--ink);border-top:0;height:9px;pointer-events:none}#scale span{position:absolute;bottom:8px;left:0;font-size:13px;white-space:nowrap;text-shadow:0 0 4px #0d2421,0 0 4px #0d2421}
@@ -35,11 +36,11 @@ header a,#bio{color:var(--ink);display:inline-flex;align-items:center;min-height
 #pick{display:grid;gap:4px;font-size:15px;line-height:1.55;border-top:1px solid #4d7b72;margin-top:12px;padding-top:12px}.picked #form,.picked #act,.picked #who,.picked #q,.picked #src{display:none}#pick b{font-family:"Noto Serif SC","Songti SC",serif;font-size:20px;font-weight:900}#pick small,#pick small a{color:var(--jade);font-size:14px}#pick a{color:var(--ink)}
 #map text{pointer-events:none;font-family:"Noto Sans SC","PingFang SC",sans-serif;fill:var(--ink);paint-order:stroke;stroke:#0d2421;stroke-linejoin:round}
 #map .name{font-family:"Noto Serif SC","Songti SC",serif;font-weight:900}
-#tell{padding:10px clamp(16px,2vw,40px);display:grid;align-content:safe center}@media(min-width:1121px){#tell{max-height:max(300px,100vh - 130px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--jade) transparent}}#story,#whereis{display:grid;gap:clamp(4px,1vh,10px)}#story{line-height:1.55}[hidden]{display:none!important}
+#tell{padding:10px clamp(16px,2vw,40px);display:grid;align-content:safe center}@media(min-width:1121px) and (min-aspect-ratio:29/20){#tell{overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--jade) transparent}}#story,#whereis{display:grid;gap:clamp(4px,1vh,10px)}#story{line-height:1.55}[hidden]{display:none!important}
 #tell small{color:var(--jade);font-size:14px}.place{font-size:clamp(34px,min(4vw,7vh),60px);font-weight:900;line-height:1.1}
 blockquote{font-size:clamp(18px,min(1.6vw,3vh),24px);line-height:1.5;font-weight:600}
 #tell h3{font-size:20px}#form{border-top:1px solid #4d7b72;padding-top:8px;font-size:15px}#form b{display:block;color:var(--jade)}
-nav{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}nav a{margin-right:auto}nav button{border:1px solid var(--jade);border-radius:4px;padding:0 12px;font-size:15px}nav button:disabled{opacity:.35;cursor:default}
+nav{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}nav a{margin-right:auto}nav button{border:1px solid var(--jade);border-radius:4px;padding:0 10px;font-size:15px}nav button:disabled{opacity:.35;cursor:default}
 #eras{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));background:var(--deep)}
 #eras button{padding:8px 2px 9px;border-top:4px solid #35605a;line-height:1.3;font-size:15px;white-space:nowrap}
 #eras i{display:block;font-style:normal;font-size:13px;color:var(--jade)}
@@ -52,9 +53,10 @@ nav{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}nav a{margin-righ
 #rows span{height:16px;position:relative}#rows span i{position:absolute;inset-block:0;min-width:4px;background:var(--jade)}
 #rows [data-on="1"] span i{background:var(--red)}#rows em{font-style:normal;font-size:14px;color:var(--pale)}
 footer{font-size:14px;color:var(--jade)}footer .in{display:grid;gap:10px}footer a{color:var(--ink)}footer p{max-width:90ch}
-@media(max-width:1120px){header{flex-wrap:wrap}h1{margin-right:auto}#bar{order:1;flex:1 0 100%}#bar+a{margin-left:0}#hero,#hero.far{grid-template-columns:minmax(0,1fr)}#mapbox{width:min(100%,62vh*1.423);justify-self:center}#key{padding:6px 8px}#legend{flex-flow:row wrap}#legend button,#legend span{min-height:36px;padding:0 7px}#pick{order:-1;border:0;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid #4d7b72}#eras{display:flex;overflow-x:auto}#eras button{flex:0 0 84px}#tell{align-content:start}}
+@media(min-width:1121px) and (min-aspect-ratio:29/20) and (max-aspect-ratio:7/4),(min-width:1121px) and (max-width:1399px) and (min-aspect-ratio:29/20) and (max-aspect-ratio:19/10),(min-width:1121px) and (max-width:1250px) and (min-aspect-ratio:29/20){#hero,#hero.far{grid-template:minmax(0,1fr) auto/min(100vw - 400px,(var(--h) - 80px)*1.423) minmax(0,1fr)}#tell{grid-area:1/2/3/3}#key{min-height:80px;padding:8px}#legend{flex-flow:row wrap}#hero.far #mapbox{grid-row:1/3}}
+@media(max-width:1120px),(max-aspect-ratio:29/20){header{flex-wrap:wrap}h1{margin-right:auto}#bar{order:1;flex:1 0 100%}#bar+a{margin-left:0}#hero,#hero.far{grid-template-columns:minmax(0,1fr)}#mapbox{width:min(100%,62vh*1.423);justify-self:center}#key{padding:6px 8px}#legend{flex-flow:row wrap}#legend button,#legend span{min-height:36px;padding:0 7px}#pick{order:-1;border:0;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid #4d7b72}#eras{display:flex;overflow-x:auto}#eras button{flex:0 0 84px}#tell{align-content:start}}
 @media(max-width:600px){.zoom button:disabled{display:none}header{justify-content:space-between}#view{flex:1 0 100%}#view button{flex:1;padding:0 4px}#find{margin:0;flex:1}.sub{display:none!important}header{gap:8px 14px}#rows button{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding-block:8px}#rows span{grid-column:1/-1;grid-row:2;height:12px}#rows em{text-align:right;font-size:13px}}
-@media(min-width:1121px) and (max-height:640px){#form{display:none}}
+@media(min-width:1121px) and (max-height:660px){#form{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><h1>岷县史图</h1><div id="bar"><div id="view" role="group" aria-label="地图样式"><button data-v="human">人文图</button><button data-v="relief">地形图</button><button data-v="china">全国位置</button></div><button id="towns" aria-pressed="false">对照今日乡镇</button><select id="find" aria-label="查地点或道路"></select></div><a href="people.html">人物志</a><a href="method.html" class="sub">人文图的画法</a></header>
@@ -82,20 +84,23 @@ footer{font-size:14px;color:var(--jade)}footer .in{display:grid;gap:10px}footer 
 const $=i=>document.getElementById(i),svg=$('map');let cur=15,towns=false,far=false,view='human',sel=null,shown=[];
 const china=()=>`<rect width="1450" height="1019" fill="#142c2a"/><path d="${CHINA.others}" fill="#35645c" stroke="#142c2a" stroke-width="1.2"/><path d="${CHINA.dashes}" fill="#a9cdbb" stroke="#a9cdbb" stroke-width="2.5"/><path d="${CHINA.gansu}" fill="#a9cdbb"/>`;
 // 通用缩放：按钮、双指、Ctrl/⌘+滚轮、双击、拖动
-function zoomer(svg,W,H,max,cb,home){
- const v={x:0,y:0,w:W},pts=new Map(),box=svg.parentNode,cl=(a,b,c)=>Math.max(b,Math.min(c,a));
- const set=()=>{v.x=cl(v.x,0,W-v.w);v.y=cl(v.y,0,H-v.w*H/W);svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.w*H/W}`);svg.style.touchAction=v.w<W?'none':'pan-y';const[a,b,c]=box.querySelectorAll('.tools button');a.disabled=v.w<=W/max+.01;b.disabled=c.disabled=v.w>=W;cb(v)};
- const zoom=(f,cx=.5,cy=.5)=>{const n=cl(v.w/f,W/max,W);v.x+=(v.w-n)*cx;v.y+=(v.w-n)*cy*H/W;v.w=n;set()};
+function zoomer(svg,W,H,max,cb,home,fit){
+ const asp=()=>fit&&fit()&&box.clientHeight?box.clientHeight/box.clientWidth:H/W,all=()=>Math.min(W,H/asp());
+ const v={x:0,y:0,w:W,h:H},pts=new Map(),box=svg.parentNode,cl=(a,b,c)=>Math.max(b,Math.min(c,a));
+ let was=true;
+ const set=()=>{const full=v.w>=all()-.01;if(full)v.w=all();v.h=v.w*asp();v.x=full?cl((fit?752:W/2)-v.w/2,0,W-v.w):cl(v.x,0,W-v.w);v.y=full?(H-v.h)/2:cl(v.y,0,H-v.h);svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);svg.style.touchAction=!full?'none':'pan-y';const[a,b,c]=box.querySelectorAll('.tools button');a.disabled=v.w<=W/max+.01;b.disabled=c.disabled=full;was=full;cb(v)};
+ const zoom=(f,cx=.5,cy=.5)=>{const n=cl(v.w/f,W/max,all());v.x+=(v.w-n)*cx;v.y+=(v.w-n)*cy*asp();v.w=n;set()};
  const at=(x,y)=>{const r=svg.getBoundingClientRect();return[(x-r.left)/r.width,(y-r.top)/r.height]};
  const two=()=>{const[a,b]=[...pts.values()];return[Math.hypot(a[0]-b[0],a[1]-b[1]),(a[0]+b[0])/2,(a[1]+b[1])/2]};
  svg.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoom(Math.exp(-cl(e.deltaY,-60,60)*.01),...at(e.clientX,e.clientY))},{passive:false});
  svg.addEventListener('dblclick',e=>zoom(2,...at(e.clientX,e.clientY)));
  svg.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);svg.setPointerCapture(e.pointerId)});
  svg.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const old=pts.size==2&&two(),k=v.w/svg.clientWidth;pts.set(e.pointerId,[e.clientX,e.clientY]);
-  if(old){const n=two();v.x-=(n[1]-old[1])*k;v.y-=(n[2]-old[2])*k;zoom(n[0]/(old[0]||1),...at(n[1],n[2]))}else if(pts.size==1&&v.w<W){v.x-=(e.clientX-p[0])*k;v.y-=(e.clientY-p[1])*k;set()}});
+  if(old){const n=two();v.x-=(n[1]-old[1])*k;v.y-=(n[2]-old[2])*k;zoom(n[0]/(old[0]||1),...at(n[1],n[2]))}else if(pts.size==1&&v.w<all()){v.x-=(e.clientX-p[0])*k;v.y-=(e.clientY-p[1])*k;set()}});
  for(const n of['pointerup','pointercancel'])svg.addEventListener(n,e=>pts.delete(e.pointerId));
- box.querySelector('.tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(+b.dataset.z){const full=v.w>=W;zoom(+b.dataset.z);if(full){const[x,y]=home();v.x=x-v.w/2;v.y=y-v.w*H/W/2;set()}}else{v.w=W;set()}});
- return{v,set,reset(){v.w=W;set()},to(x,y){if(v.w<W){v.x=x-v.w/2;v.y=y-v.w*H/W/2}set()}};
+ box.querySelector('.tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(+b.dataset.z){const full=v.w>=all()-.01;zoom(+b.dataset.z);if(full){const[x,y]=home();v.x=x-v.w/2;v.y=y-v.w*asp()/2;set()}}else{v.w=all();set()}});
+ if(fit)new ResizeObserver(()=>{const f=was;if(f)v.w=W;set()}).observe(box);
+ return{v,set,reset(){v.w=all();set()},to(x,y){if(v.w<all()-.01){v.x=x-v.w/2;v.y=y-v.w*asp()/2}set()}};
 }
 // 线的样子：颜色、像素宽、虚线
 const LINE={高速公路:['#f0b65a',3.6],国道:['#f2f7f1',2.2],省道:['#d5e4d9',1.5],县道:['#a9cdbb',1],乡道:['#6fa294',.7],铁路:['#f2f7f1',2.6,'7 5'],公路:['#f2f7f1',3.4,'16 3'],驿路:['#f0b65a',3,'11 4'],大路:['#d5e4d9',2.2,'7 4'],小路:['#d5e4d9',1.6,'2 4']};
@@ -111,7 +116,7 @@ const P20=()=>pts().length>20,pts=()=>HUMAN[ERAS[cur].id].p,twn=()=>towns||cur==
 // 乡镇：一块一块的地，相邻的深浅不同
 const land=()=>TOWNS.map((t,i)=>`<path d="${t[6]}" data-t="${i}" fill="#a9cdbb" fill-opacity="${cur==15?[.03,.13,.22,.3][t[3]]:0}" stroke="#a9cdbb" stroke-opacity=".75" stroke-width="1" ${cur==15?'':'stroke-dasharray="2 4"'} vector-effect="non-scaling-stroke"/>`).join('');
 function human(k){
- const e=HUMAN[ERAS[cur].id],P=pts(),v=mz.v,vh=v.w*1019/1450,box=[[v.x+v.w-204*k,v.y+vh-62*k,v.x+v.w,v.y+vh],[v.x,v.y+vh-42*k,v.x+95*k,v.y+vh]],is=(t,i)=>sel&&sel[0]==t&&sel[1]==i;
+ const e=HUMAN[ERAS[cur].id],P=pts(),v=mz.v,vh=v.h,box=[[v.x+v.w-204*k,v.y+vh-62*k,v.x+v.w,v.y+vh],[v.x,v.y+vh-42*k,v.x+95*k,v.y+vh]],is=(t,i)=>sel&&sel[0]==t&&sel[1]==i;
  const hit=a=>box.some(b=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]),out=b=>b[0]<v.x+2*k||b[2]>v.x+v.w-2*k||b[1]<v.y||b[3]>v.y+vh;
  let h='',t='';
  // 字放不下就先不写，放大后会出现
@@ -224,7 +229,7 @@ $('view').onclick=e=>{const b=e.target.closest('button');if(b)look(b.dataset.v)}
 $('find').onchange=e=>choose(e.target.value?[e.target.value[0],+e.target.value.slice(1)]:null,true);
 svg.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});svg.addEventListener('click',tap);
 {const m=GEO.tao.slice(1).split('M').map(g=>g.split(' ').map(q=>q.split(',').map(Number))).flat().filter(([x,y])=>x>-20&&x<175&&y>300&&y<480).sort((a,b)=>a[0]-b[0]);if(m.length>8){const w=[];for(let x=0;x<170;x+=28){const g=m.filter(q=>Math.abs(q[0]-x)<16);if(g.length)w.push([x,Math.min(...g.map(q=>q[1]))])}$('rv-tao1').setAttribute('d','M'+w.map((q,i)=>i?`${q[0]},${q[1]}`:q.join()).join(' '))}}
-const mz=zoomer(svg,1450,1019,12,draw,()=>far?CHINA.min:CITY),oz=zoomer($('oldmap'),1715,1156,5,v=>{const k=v.w/($('oldmap').clientWidth||900);$('pin').setAttribute('r',44);$('pin').setAttribute('stroke-width',4*k)},()=>[+$('pin').getAttribute('cx'),+$('pin').getAttribute('cy')]);
+const mz=zoomer(svg,1450,1019,12,draw,()=>far?CHINA.min:CITY,()=>matchMedia('(min-width:1121px) and (min-aspect-ratio:29/20)').matches),oz=zoomer($('oldmap'),1715,1156,5,v=>{const k=v.w/($('oldmap').clientWidth||900);$('pin').setAttribute('r',44);$('pin').setAttribute('stroke-width',4*k)},()=>[+$('pin').getAttribute('cx'),+$('pin').getAttribute('cy')]);
 $('eras').innerHTML=ERAS.map(e=>`<button>${e.n}<i>${e.y}</i></button>`).join('');
 const A=-280,Z=2026;
 $('rows').innerHTML=NAMES.map(([n,a,b,t])=>`<button><b>${n}</b><span><i style="left:${(a-A)/(Z-A)*100}%;width:${(b-a)/(Z-A)*100}%"></i></span><em>${yr(a)}—${b==2026?'今':b}　${t}</em></button>`).join('');
