@@ -14,19 +14,23 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 .band{padding:clamp(40px,6vw,80px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
 header{display:flex;align-items:baseline;gap:18px;padding:16px max(2.4vw,16px)}
 h1{font-size:30px;font-weight:900;line-height:1.1}header span{color:var(--jade);font-size:14px}
-header a,#bio{color:var(--ink);display:inline-flex;align-items:center;min-height:44px}header a{margin-left:auto;white-space:nowrap}#bio{justify-self:start;font-weight:700}
-header button{border:1px solid var(--jade);border-radius:4px;padding:0 14px;font-size:14px;white-space:nowrap}
-header button[aria-pressed=true]{background:var(--jade);color:var(--dark)}
-#hero>div:first-child{position:relative;background:var(--dark)}#view{z-index:1}#hero{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);background:var(--stone)}
+header a,#bio{color:var(--ink);display:inline-flex;align-items:center;min-height:44px}header a{white-space:nowrap}header span+a{margin-left:auto}#bio{justify-self:start;font-weight:700}
+#hero>div:first-child{position:relative;background:var(--dark)}#view{z-index:1}#hero{display:grid;grid-template-columns:minmax(0,2.05fr) minmax(0,1fr);background:var(--stone)}
 .zoom{position:relative;overflow:hidden;align-self:start}.zoom>svg{display:block;width:100%;height:auto;cursor:grab;user-select:none;-webkit-user-select:none}.zoom>svg:active{cursor:grabbing}
 .tools{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}.tools button{min-width:44px;padding:0 12px;border-radius:4px;background:#10302ce6;color:var(--ink);border:1px solid var(--jade);font-size:15px}.tools button:disabled{opacity:.45;cursor:default}
 #scale{position:absolute;left:14px;bottom:14px;border:2px solid var(--ink);border-top:0;height:9px;pointer-events:none}#scale span{position:absolute;bottom:8px;left:0;font-size:13px;white-space:nowrap;text-shadow:0 0 4px #0d2421,0 0 4px #0d2421}
 .tools button:hover:enabled,#view button:hover{background:#2a5a54}
-#view{position:absolute;left:12px;top:12px;display:flex;border:1px solid var(--jade);border-radius:4px;overflow:hidden;background:#10302ce6}#view button{padding:0 14px;font-size:15px}#view button+button{border-left:1px solid var(--jade)}#view [aria-pressed=true]{background:var(--jade);color:var(--dark);font-weight:700}
-.flat #hi,.flat #lo{opacity:.2}
+#bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:0 max(2.4vw,16px) 12px;background:var(--deep)}
+#view{display:flex;border:1px solid var(--jade);border-radius:4px;overflow:hidden}#view button{padding:0 16px;font-size:15px}#view button+button{border-left:1px solid var(--jade)}#view [aria-pressed=true],#towns[aria-pressed=true]{background:var(--jade);color:var(--dark);font-weight:700}
+#towns{border:1px solid var(--jade);border-radius:4px;padding:0 14px;font-size:15px}#towns:hover{background:#2a5a54}#towns[aria-pressed=true]:hover{background:var(--pale)}
+#tip{position:absolute;left:0;top:0;padding:4px 10px;border-radius:4px;background:var(--ink);color:var(--dark);font-size:14px;font-weight:700;white-space:nowrap;pointer-events:none}
+#land path{transition:fill-opacity .15s}#land .hot{fill-opacity:.42}
+#map .river{fill:#bdeaf0;font-family:"Noto Serif SC","Songti SC",serif;font-weight:600}#map .side{fill:#a9cdbb;fill-opacity:.65;stroke-opacity:.5;font-family:"Noto Serif SC","Songti SC",serif;letter-spacing:.1em}#map .now{fill:#a9cdbb}#map .way{fill:#ffd894;font-weight:700}
+.flat #lo{opacity:.5}.flat #hi[href]{opacity:.5}.flat #hi:not([href]){display:none}
 #key{padding:14px max(2.4vw,16px) 18px;display:grid;gap:10px;background:var(--dark);font-size:15px}#key p{max-width:78ch}
-#legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--pale)}#legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}#legend svg{flex:none}
-#pickhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}#find{font:inherit;color:var(--ink);background:var(--stone);border:1px solid var(--jade);border-radius:4px;min-height:44px;padding:0 10px;max-width:100%}
+#legend{display:flex;flex-wrap:wrap;gap:0 4px;margin:-6px -8px 0;font-size:14px;color:var(--pale)}#legend button,#legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:0 8px;border-radius:4px;min-height:44px}#legend button:hover{background:var(--stone)}#legend [aria-pressed=false]{opacity:.4;text-decoration:line-through}#legend svg{flex:none}#legend text{font-family:"Noto Sans SC","PingFang SC",sans-serif}
+#find{font:inherit;font-size:15px;color:var(--ink);background:var(--stone);border:1px solid var(--jade);border-radius:4px;height:44px;padding:0 10px;margin-left:auto;max-width:100%}
+.hist{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.hist button{border:1px solid #4d7b72;border-radius:4px;padding:0 12px}.hist button:hover{background:var(--stone)}.hist i{font-style:normal;color:var(--jade);font-size:13px;margin-right:6px}
 #pick{display:grid;gap:4px;min-height:84px;align-content:start}#pick b{font-family:"Noto Serif SC","Songti SC",serif;font-size:20px;font-weight:900}#pick small,#pick small a{color:var(--jade);font-size:14px}#key a{color:var(--ink)}
 #map text{pointer-events:none;font-family:"Noto Sans SC","PingFang SC",sans-serif;fill:var(--ink);paint-order:stroke;stroke:#0d2421;stroke-linejoin:round}
 #map .name{font-family:"Noto Serif SC","Songti SC",serif;font-weight:900}
@@ -48,15 +52,15 @@ nav{display:flex;gap:8px}nav button{border:1px solid var(--jade);border-radius:4
 #rows [data-on="1"] span i{background:var(--red)}#rows em{font-style:normal;font-size:14px;color:var(--pale)}
 footer{font-size:14px;color:var(--jade)}footer .in{display:grid;gap:10px}footer a{color:var(--ink)}footer p{max-width:90ch}
 @media(max-width:900px){#hero{grid-template-columns:minmax(0,1fr)}#eras{display:flex;overflow-x:auto}#eras button{flex:0 0 84px}#tell{min-height:400px;align-content:start}}
-@media(max-width:600px){#view{position:static;border-radius:0;border-width:1px 0}#view button{flex:1;padding:0 4px}header span{display:none}#rows button{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding-block:8px}#rows span{grid-column:1/-1;grid-row:2;height:12px}#rows em{text-align:right;font-size:13px}}
+@media(max-width:600px){.zoom button:disabled{display:none}header{justify-content:space-between}#view{flex:1 0 100%}#view button{flex:1;padding:0 4px}#find{margin:0;flex:1}.sub{display:none!important}header span{display:none}#rows button{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding-block:8px}#rows span{grid-column:1/-1;grid-row:2;height:12px}#rows em{text-align:right;font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><h1>岷县史图</h1><span>从史前到今天的岷县</span><a href="people.html">人物志</a><button id="towns" aria-pressed="false">显示今日乡镇</button></header>
+<header><h1>岷县史图</h1><span>从史前到今天的岷县</span><a href="people.html">人物志</a><a href="method.html" class="sub">人文图的画法</a></header>
 <main>
 <section id="hero" aria-label="历史地图">
-<div><div id="view" role="group" aria-label="地图样式"><button data-v="human">人文图</button><button data-v="relief">地形图</button><button data-v="china">全国位置</button></div><div class="zoom flat" id="mapbox"><svg id="map" viewBox="0 0 1450 1019" role="img" aria-label="岷县历史地图，洮河自西流入，在县城处折向北"></svg>
-<div id="scale"><span></span></div><div class="tools"><button data-z="2" aria-label="放大地图">放大</button><button data-z=".5" aria-label="缩小地图">缩小</button><button data-z="0">复原</button></div></div>
-<div id="key"><div id="legend" aria-label="图例"></div><div id="pickhead"><label for="find">查一个地点或一条路</label><select id="find"></select></div><div id="pick" aria-live="polite"></div></div></div>
+<div><div id="bar"><div id="view" role="group" aria-label="地图样式"><button data-v="human">人文图</button><button data-v="relief">地形图</button><button data-v="china">全国位置</button></div><button id="towns" aria-pressed="false">对照今日乡镇</button><select id="find" aria-label="查地点或道路"></select></div><div class="zoom flat" id="mapbox"><svg id="map" viewBox="0 0 1450 1019" role="img" aria-label="岷县历史地图，洮河自西流入，在县城处折向北"></svg>
+<div id="scale"><span></span></div><div id="tip" hidden></div><div class="tools"><button data-z="2" aria-label="放大地图">放大</button><button data-z=".5" aria-label="缩小地图">缩小</button><button data-z="0">复原</button></div></div>
+<div id="key"><div id="legend" aria-label="图例"></div><div id="pick" aria-live="polite"></div></div></div>
 <div id="tell" aria-live="polite"><div id="whereis" hidden><small>甘肃省定西市</small><div class="place">岷县</div><p>位于甘肃南部，洮河中游，青藏高原东缘。古称临洮、溢乐、岷州。</p><p>按直线算，在兰州正南约 <b>180</b> 公里，西安正西约 <b>450</b> 公里。</p></div><div id="story"><small id="when"></small><div class="place" id="place"></div><blockquote id="q"></blockquote><small id="src"></small><h3 id="who"></h3><p id="act"></p><p id="form"></p><a id="bio"></a><nav><button id="prev">上一代</button><button id="next">下一代</button></nav></div></div>
 </section>
 <div id="eras" role="group" aria-label="选择时代"></div>
@@ -92,84 +96,104 @@ function zoomer(svg,W,H,max,cb,home){
  return{v,set,reset(){v.w=W;set()},to(x,y){if(v.w<W){v.x=x-v.w/2;v.y=y-v.w*H/W/2}set()}};
 }
 // 线的样子：颜色、像素宽、虚线
-const LINE={高速公路:['#f0b65a',4],国道:['#f2f7f1',2.6],省道:['#d5e4d9',2],县道:['#a9cdbb',1.2],乡道:['#6fa294',.8],铁路:['#f2f7f1',3,'7 5'],公路:['#f2f7f1',3.4,'16 3'],驿路:['#f0b65a',3,'11 4'],大路:['#d5e4d9',2.2,'7 4'],小路:['#d5e4d9',1.6,'2 4']};
-const line=(c,d,on)=>{const[a,w,h]=LINE[c],v='vector-effect="non-scaling-stroke"';return(w>2?`<path d="${d}" stroke="#0d2421" stroke-width="${w+2.4}" ${v}/>`:'')+`<path d="${d}" stroke="${on?'#ff6242':a}" stroke-width="${on?w+1.4:w}" ${h?`stroke-dasharray="${h}"`:''} ${v}/>`};
-// 点的样子：以 (0,0) 为中心，g 为真时画成空心
-const SIGN={
-治所:g=>`<rect x="-7" y="-7" width="14" height="14" ${f('#ff6242',g)} stroke="#f2f7f1"/>`,
-邻治:g=>`<rect x="-5" y="-5" width="10" height="10" ${f('#ff6242',g)} stroke="${g?'#ff6242':'#f2f7f1'}"/>`,
-官署:g=>`<rect x="-3.5" y="-3.5" width="7" height="7" ${f('#ff6242',g)} stroke="#ff6242"/>`,
-驿站:g=>`<path d="M0-8L8 0L0 8L-8 0Z" ${f('#f0b65a',g)} stroke="${g?'#f0b65a':'#0d2421'}"/>`,
-递运所:g=>`<path d="M-7 5V-2L0-7L7-2V5Z" ${f('#f0b65a',g)} stroke="${g?'#f0b65a':'#0d2421'}"/>`,
-递铺:g=>`<path d="M0-5L5 4H-5Z" ${f('#f0b65a',g)} stroke="${g?'#f0b65a':'#0d2421'}"/>`,
-关寨:g=>`<path d="M-5 5V-5H-2V-2H2V-5H5V5Z" ${f('#f2f7f1',g)} stroke="${g?'#f2f7f1':'#0d2421'}"/>`,
-集镇:g=>`<circle r="4.5" ${f('#f2f7f1',g)} stroke="${g?'#f2f7f1':'#0d2421'}"/>`,
-乡镇:g=>`<circle r="3" fill="#f2f7f1" stroke="#0d2421"/>`,
-桥渡:g=>`<path d="M-7-5Q0-1 7-5M-7 5Q0 1 7 5" fill="none" stroke="#bff0ea"/>`,
-车站:g=>`<rect x="-6" y="-4" width="12" height="8" rx="2" fill="#f2f7f1" stroke="#0d2421"/><path d="M-3 0H3" stroke="#0d2421"/>`,
-遗址:g=>`<path d="M-5-5L5 5M5-5L-5 5" fill="none" stroke="#ff6242" stroke-width="3"/>`,
-族地:g=>`<path d="M-4 7V-7L6-3L-4 1" ${f('#a9cdbb',g)} stroke="#a9cdbb"/>`,
-寺院:g=>`<path d="M-8-1L0-7L8-1M-5 0V6H5V0" ${f('#a9cdbb',g)} stroke="#a9cdbb"/>`};
-const f=(c,g)=>`fill="${g?'#10302c':c}" stroke-width="2"`;
+const LINE={高速公路:['#f0b65a',3.6],国道:['#f2f7f1',2.2],省道:['#d5e4d9',1.5],县道:['#a9cdbb',1],乡道:['#6fa294',.7],铁路:['#f2f7f1',2.6,'7 5'],公路:['#f2f7f1',3.4,'16 3'],驿路:['#f0b65a',3,'11 4'],大路:['#d5e4d9',2.2,'7 4'],小路:['#d5e4d9',1.6,'2 4']};
+const line=(c,d,on)=>{const[a,w,h]=LINE[c],v='vector-effect="non-scaling-stroke"';return(w>2?`<path d="${d}" stroke="#0d2421" stroke-width="${w+2.6}" stroke-opacity=".75" ${v}/>`:'')+`<path d="${d}" stroke="${on?'#ff6242':a}" stroke-width="${on?w+1.6:w}" ${h?`stroke-dasharray="${h}"`:''} ${v}/>`};
+// 点的样子：[底色, 一个字, 形状]。位置为推算时画成空心
+const SIGN={治所:['#ff6242','','seat'],邻治:['#ff6242','治','box'],官署:['#ff6242','署','box'],驿站:['#f0b65a','驿','round'],递运所:['#f0b65a','运','round'],递铺:['#f0b65a','','tri'],关寨:['#f2f7f1','寨','box'],集镇:['#f2f7f1','集','round'],桥渡:['#8fd0ea','渡','round'],车站:['#f2f7f1','站','box'],遗址:['#ff6242','址','round'],族地:['#a9cdbb','族','round'],寺院:['#a9cdbb','寺','round']};
+const sign=(c,g)=>{const[a,t,s]=SIGN[c],p=`fill="${g?'#10302c':a}" stroke="${g?a:'#0d2421'}" stroke-width="1.6"`;
+ if(s=='seat')return`<rect x="-10" y="-10" width="20" height="20" fill="#0d2421" opacity=".6"/><rect x="-8" y="-8" width="16" height="16" fill="#ff6242" stroke="#f2f7f1" stroke-width="2.4"/>`;
+ if(s=='tri')return`<path d="M0-6.5L6.5 5H-6.5Z" ${p}/>`;
+ return(s=='box'?`<rect x="-8.5" y="-8.5" width="17" height="17" rx="2" ${p}/>`:`<circle r="9" ${p}/>`)+`<text y="4" text-anchor="middle" font-size="11" font-weight="700" style="stroke:none;fill:${g?a:'#10302c'}">${t}</text>`};
 const yr=v=>v<0?'前 '+-v:v;
-svg.innerHTML=`<g id="near"><rect width="1450" height="1019" fill="#1f4844"/><image id="lo" href="relief.jpg" width="1450" height="1019"/><image id="hi" width="1450" height="1019"/><path d="${GEO.rivers}" fill="none" stroke="#8fc6c4" vector-effect="non-scaling-stroke" stroke-width="1" opacity=".45"/><path d="${GEO.tao}" fill="none" stroke="#bff0ea" vector-effect="non-scaling-stroke" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="${GEO.county}" fill="none" stroke="#f2f7f1" stroke-width="1.6" opacity=".7" vector-effect="non-scaling-stroke"/></g><g id="far" display="none">${china()}</g><g id="now" display="none" fill="none" stroke-linejoin="round">${['乡道','县道','省道','国道','高速公路','铁路'].map(c=>line(c,NOW.roads[c]||'')).join('')}</g><g id="over"></g>`;
-const label=(x,y,t,s,k,c='',a='start')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}" font-size="${s*k}" stroke-width="${3.5*k}">${t}</text>`;
-const pts=()=>[...HUMAN[ERAS[cur].id].p,...(cur==15?GEO.towns.map(([n,x,y])=>['乡镇',n,x,y,0,'今岷县所辖乡镇的驻地。',['今图']]):[])];
-// 人文图：先画路，再摆点，字放不下就先不写，放大后会出现
+const P20=()=>pts().length>20,pts=()=>HUMAN[ERAS[cur].id].p,twn=()=>towns||cur==15,off=new Set();
+// 乡镇：一块一块的地，相邻的深浅不同
+const land=()=>TOWNS.map((t,i)=>`<path d="${t[6]}" data-t="${i}" fill="#a9cdbb" fill-opacity="${cur==15?[.03,.13,.22,.3][t[3]]:0}" stroke="#a9cdbb" stroke-opacity=".75" stroke-width="1" ${cur==15?'':'stroke-dasharray="2 4"'} vector-effect="non-scaling-stroke"/>`).join('');
 function human(k){
- const e=HUMAN[ERAS[cur].id],P=pts(),v=mz.v,vh=v.w*1019/1450,top=innerWidth>600,box=[...(top?[[v.x,v.y,v.x+262*k,v.y+62*k]]:[]),[v.x+v.w-204*k,v.y+vh-62*k,v.x+v.w,v.y+vh],[v.x,v.y+vh-42*k,v.x+95*k,v.y+vh]],hit=(a)=>box.some(b=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]);let h='<g fill="none" stroke-linejoin="round" stroke-linecap="butt">';
- for(const kind of['小路','大路','驿路','公路'])e.r.forEach((r,i)=>{if(r[0]==kind)h+=line(kind,r[2],sel&&sel[0]=='r'&&sel[1]==i)});h+='</g>';
- shown=P.map((p,i)=>({i,p,x:p[2],y:p[3]}));
- shown.forEach((a,i)=>{for(let n=0;n<5&&shown.slice(0,i).some(b=>Math.hypot(a.x-b.x,a.y-b.y)<13*k);n++)a.x+=14*k});
- for(const a of shown)box.push([a.x-7*k,a.y-7*k,a.x+7*k,a.y+7*k]);
- let t='';const is=a=>sel&&sel[0]=='p'&&sel[1]==a.i;
- for(const a of shown.slice().sort((a,b)=>is(b)-is(a))){
-  const big=a.p[0]=='治所',s=big?24:a.p[0]=='乡镇'||a.p[0]=='递铺'?12.5:14,w=a.p[1].length*s*k*1.03,o=(big?12:10)*k,q=s*k;
-  h+=`<g transform="translate(${a.x} ${a.y}) scale(${k})">${is(a)?'<circle r="14" fill="none" stroke="#ff6242" stroke-width="3"/>':''}${SIGN[a.p[0]](a.p[4])}</g>`;
-  if(a.x<v.x||a.x>v.x+v.w||a.y<v.y||a.y>v.y+vh)continue;
-  for(const[x,y,c]of[[a.x+o,a.y+q*.36,'start'],[a.x-o,a.y+q*.36,'end'],[a.x,a.y-o,'middle'],[a.x,a.y+o+q*.8,'middle'],[a.x+o,a.y+q*1.2,'start'],[a.x-o,a.y+q*1.2,'end'],[a.x+o,a.y-q*.5,'start']]){
-   const l=c=='start'?x:c=='end'?x-w:x-w/2,b=[l,y-q*.85,l+w,y+q*.15];
-   if(b[0]<v.x||b[2]>v.x+v.w||b[1]<v.y||b[3]>v.y+vh||hit(b))continue;
-   box.push(b);t+=label(x,y,a.p[1],s,k,big?'name':'',c);break}
+ const e=HUMAN[ERAS[cur].id],P=pts(),v=mz.v,vh=v.w*1019/1450,box=[[v.x+v.w-204*k,v.y+vh-62*k,v.x+v.w,v.y+vh],[v.x,v.y+vh-42*k,v.x+95*k,v.y+vh]],is=(t,i)=>sel&&sel[0]==t&&sel[1]==i;
+ const hit=a=>box.some(b=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]),out=b=>b[0]<v.x+2*k||b[2]>v.x+v.w-2*k||b[1]<v.y||b[3]>v.y+vh;
+ let h='',t='';
+ // 字放不下就先不写，放大后会出现
+ const put=(x,y,s,txt,o,cls='',style='')=>{const w=txt.length*s*k*1.03,q=s*k,tries=o?[[x+o,y+q*.36,'start'],[x-o,y+q*.36,'end'],[x,y-o,'middle'],[x,y+o+q*.8,'middle'],[x+o,y+q*1.2,'start'],[x-o,y+q*1.2,'end'],[x+o,y-q*.5,'start'],[x-o,y-q*.5,'end']]:[[x,y+q*.36,'middle']];
+  for(const[a,b,c]of tries){const l=c=='start'?a:c=='end'?a-w:a-w/2,r=[l,b-q*.85,l+w,b+q*.15];if(out(r)||hit(r))continue;box.push(r);t+=`<text x="${a}" y="${b}" class="${cls}" text-anchor="${c}" font-size="${q}" stroke-width="${3.5*k}" ${style}>${txt}</text>`;return 1}};
+ if(sel&&sel[0]=='t')h+=`<path d="${TOWNS[sel[1]][6]}" fill="#ff6242" fill-opacity=".16" stroke="#ff6242" stroke-width="2.4" vector-effect="non-scaling-stroke"/>`;
+ h+='<g fill="none" stroke-linejoin="round" stroke-linecap="butt">';
+ for(const kind of['小路','大路','驿路','公路'])if(!off.has(kind))e.r.forEach((r,i)=>{if(r[0]==kind)h+=line(kind,r[2],is('r',i))});h+='</g>';
+ // 手机上点太多时，先收起递铺和关寨，放大后再出现
+ const tight=k>2.4&&P.length>20;
+ shown=P.map((p,i)=>({i,p,x:p[2],y:p[3]})).filter(a=>!off.has(a.p[0])&&(!tight||is('p',a.i)||!['递铺','关寨'].includes(a.p[0])));
+ const rad=a=>({治所:11,递铺:7})[a.p[0]]||10;
+ shown.forEach((a,i)=>{for(let n=0;n<6;n++){const b=shown.slice(0,i).find(b=>Math.hypot(a.x-b.x,a.y-b.y)<(rad(a)+rad(b))*k-.01);if(!b)break;a.x=b.x+(rad(a)+rad(b))*k;a.y=b.y}});
+ for(const a of shown){const r=rad(a)*k;box.push([a.x-r,a.y-r,a.x+r,a.y+r]);h+=`<g transform="translate(${a.x} ${a.y}) scale(${k})">${is('p',a.i)?'<circle r="15" fill="none" stroke="#ff6242" stroke-width="3"/>':''}${sign(a.p[0],a.p[4])}</g>`}
+ const seen=a=>a.x>=v.x&&a.x<=v.x+v.w&&a.y>=v.y&&a.y<=v.y+vh,rank=a=>is('p',a.i)?0:({治所:1,邻治:2,驿站:3,集镇:3,递铺:5})[a.p[0]]||4;
+ for(const a of shown.filter(seen).sort((a,b)=>rank(a)-rank(b))){const big=a.p[0]=='治所';put(a.x,a.y,big?25:a.p[0]=='递铺'?12.5:14,a.p[1],(rad(a)+4)*k,big?'name':'')}
+ // 路的去向
+ const ends=[];for(const r of e.r)if(!off.has(r[0]))for(const d of r[5])if(!ends.some(z=>z[0]==d[0])){ends.push(d);const[x,y]=d;
+  put(Math.max(d[1],v.x),Math.max(v.y+14*k,Math.min(d[2],v.y+vh-14*k)),13,d[0]+(d[1]<40?' ←':d[1]>1400?' →':d[2]<60?' ↑':d[2]>960?' ↓':''),10*k,'way')}
+ if(twn()){
+  if(cur==15)for(const[i,o]of TOWNS.entries()){const x=o[1],y=o[2];if(o[0]!='岷阳镇'){h+=`<circle cx="${x}" cy="${y}" r="${3.6*k}" fill="#f2f7f1" stroke="#0d2421" stroke-width="${1.4*k}"/>`;box.push([x-4*k,y-4*k,x+4*k,y+4*k])}}
+  for(const[i,o]of TOWNS.entries())if(cur<15||o[0]!='岷阳镇')cur==15?put(o[1],o[2],14.5,o[0],8*k,'name'):shown.some(a=>a.p[1].startsWith(o[0].slice(0,-1))&&Math.hypot(a.x-o[1],a.y-o[2])<25*k)||put(o[1],o[2],13,o[0].slice(0,-1),12*k,'now');
  }
- if(cur==15)for(const[n,x,y]of NOW.refs){const w=(n.length*7.5+8)*k,b=[x-w/2,y-8*k,x+w/2,y+8*k];if(hit(b))continue;box.push(b);t+=`<rect x="${b[0]}" y="${b[1]}" width="${w}" height="${16*k}" rx="${2*k}" fill="${n[0]=='G'?'#1f6b57':'#7a6a2c'}" stroke="#f2f7f1" stroke-width="${k}"/><text x="${x}" y="${y+4*k}" text-anchor="middle" font-size="${11.5*k}" style="stroke:none">${n}</text>`}
+ if(cur==15)for(const[n,x,y]of NOW.refs){const w=(n.length*7.5+8)*k,b=[x-w/2,y-8*k,x+w/2,y+8*k];if(hit(b)||out(b))continue;box.push(b);t+=`<rect x="${b[0]}" y="${b[1]}" width="${w}" height="${16*k}" rx="${2*k}" fill="${n[0]=='G'?'#1f6b57':'#7a6a2c'}" stroke="#f2f7f1" stroke-width="${k}"/><text x="${x}" y="${y+4*k}" text-anchor="middle" font-size="${11.5*k}" style="stroke:none">${n}</text>`}
+ if(cur==15)for(const[n,x,y]of[['漳县',800,190],['武山县',1290,330],['礼县',1290,800],['宕昌县',870,800],['迭部县',150,880],['卓尼县',95,650],['临潭县',95,240]])put(x,y,17,n,0,'side');
+ rivers(k,box);
  return h+t;
 }
+// 河名沿着河写
+function rivers(k,box=[]){let h='';for(const[n,id,at]of[['洮河','tao1','50%'],['岷江','岷江','55%'],['迭藏河','迭藏河','55%'],['漳河','漳河','50%'],['榜沙河','榜沙河','50%']])if($('rv-'+id)&&(mz.v.w<900||!['岷江','迭藏河'].includes(n)))h+=`<text class="river" font-size="${13*k}" letter-spacing="${5*k}" dy="${-5*k}" stroke-width="${3*k}"><textPath href="#rv-${id}" startOffset="${at}" text-anchor="middle">${n}</textPath></text>`;$('water').innerHTML=h}
 const src=a=>a.map(c=>`<a href="${HSRC[c][1]}">${HSRC[c][0]}</a>`).join('；');
+const icon=(w,b)=>`<svg width="${w}" height="22" viewBox="${-w/2} -11 ${w} 22" aria-hidden="true">${b}</svg>`;
 function key(){
- const e=HUMAN[ERAS[cur].id],P=pts(),cats=Object.keys(SIGN).filter(c=>P.some(p=>p[0]==c)),kinds=cur==15?['高速公路','国道','省道','县道','铁路']:Object.keys(LINE).filter(c=>e.r.some(r=>r[0]==c)),old=cur<15,ic=(w,b)=>`<svg width="${w}" height="20" viewBox="${-w/2} -10 ${w} 20" aria-hidden="true">${b}</svg>`;
- $('legend').innerHTML=cats.map(c=>`<span>${ic(20,SIGN[c](0))}${c}</span>`).join('')+kinds.map(c=>`<span>${ic(34,`<g fill="none">${line(c,'M-17 0H17')}</g>`)}${c}</span>`).join('')+(old?`<span>${ic(20,SIGN.集镇(1))}空心：位置为推算</span>`:'');
- $('find').innerHTML='<option value="">请选择</option>'+cats.map(c=>`<optgroup label="${c}">${P.map((p,i)=>p[0]==c?`<option value="p${i}">${p[1]}</option>`:'').join('')}</optgroup>`).join('')+(e.r.length?`<optgroup label="道路">${e.r.map((r,i)=>`<option value="r${i}">${r[1]}</option>`).join('')}</optgroup>`:'');
- info();
+ const e=HUMAN[ERAS[cur].id],P=pts(),cats=Object.keys(SIGN).filter(c=>P.some(p=>p[0]==c)),kinds=cur==15?['高速公路','国道','省道','县道','铁路']:Object.keys(LINE).filter(c=>e.r.some(r=>r[0]==c)),chip=(c,s)=>`<button data-c="${c}" aria-pressed="${!off.has(c)}">${s}${c}</button>`;
+ $('legend').innerHTML=cats.map(c=>chip(c,icon(22,sign(c,0)))).join('')+kinds.map(c=>chip(c,icon(34,`<g fill="none">${line(c,'M-17 0H17')}</g>`))).join('')+(cur<15&&P.some(p=>p[4])?`<span>${icon(22,'<circle r="8" fill="#10302c" stroke="#f2f7f1" stroke-width="1.6"/>')}空心是推算的位置</span>`:'');
+ $('towns').hidden=cur==15;$('towns').setAttribute('aria-pressed',towns);
+ $('find').innerHTML='<option value="">查地点或道路</option>'+(twn()?`<optgroup label="今天的乡镇">${TOWNS.map((t,i)=>`<option value="t${i}">${t[0]}</option>`).join('')}</optgroup>`:'')+cats.map(c=>`<optgroup label="${c}">${P.map((p,i)=>p[0]==c?`<option value="p${i}">${p[1]}</option>`:'').join('')}</optgroup>`).join('')+(e.r.length?`<optgroup label="道路">${e.r.map((r,i)=>`<option value="r${i}">${r[1]}</option>`).join('')}</optgroup>`:'');
+ $('land').innerHTML=twn()?land():'';base();info();
 }
+// 今天的路网按图例开关，乡道放大后才出现
+function base(){const on=view=='human'&&cur==15;$('now').setAttribute('display',on?'':'none');for(const g of $('now').children)g.setAttribute('display',off.has(g.dataset.c)||(g.dataset.c=='乡道'&&mz.v.w>800)?'none':'');$('near2').setAttribute('display',on?'':'none');$('land').setAttribute('display',view=='human'?'':'none')}
 function info(){
  const e=HUMAN[ERAS[cur].id];$('find').value=sel?sel.join(''):'';
- if(!sel){$('pick').innerHTML=`<p>${e.t}</p><small>点图上的记号或道路，看它的来历。<a href="method.html">这些图怎么画出来的</a></small>`;return}
- const o=sel[0]=='p'?pts()[sel[1]]:e.r[sel[1]],road=sel[0]=='r';
- $('pick').innerHTML=`<div><b>${o[1]}</b>　${o[0]}，${road?'走向为推算':o[4]?'位置为推算':'位置可与今地对应'}</div><p>${road?o[3]:o[5]}</p><small>出处：${src(road?o[4]:o[6])}</small>`;
+ if(!sel){$('pick').innerHTML=`<p>${e.t}</p><small>${twn()?'点一块乡镇、':'点'}一个记号或一条路，看它的来历。${innerWidth<600&&P20()?'放大后会显示递铺和关寨。':''}<a href="method.html">这些图怎么画出来的</a></small>`;return}
+ if(sel[0]=='t'){const o=TOWNS[sel[1]],ks=Object.keys(o[7]);
+  $('pick').innerHTML=`<div><b>${o[0]}</b>　今天的岷县乡镇，约 ${o[4]} 平方公里${o[5]>2?`，驻地离县城直线约 ${o[5]} 公里`:'，县城所在'}</div>`+(ks.length?`<p>这片地方在历代图上的地名，点一个就回到那个时代：</p><div class="hist">${ks.map(k=>o[7][k].map(([n,i])=>`<button data-e="${k}" data-i="${i}"><i>${ERAS.find(x=>x.id==k).n}</i>${n}</button>`).join('')).join('')}</div>`:'<p>历代图上还没有落在这里的地名。</p>');return}
+ const road=sel[0]=='r',o=road?e.r[sel[1]]:pts()[sel[1]],i=road?-1:TOWNS.findIndex(t=>Object.entries(t[7]).some(([k,a])=>k==ERAS[cur].id&&a.some(z=>z[1]==sel[1])));
+ $('pick').innerHTML=`<div><b>${o[1]}</b>　${o[0]}，${road?'走向为推算':o[4]?'位置为推算':'位置可与今地对应'}${i>=0&&cur<15?`，在今 ${TOWNS[i][0]}`:''}</div><p>${road?o[3]:o[5]}</p><small>出处：${src(road?o[4]:o[6])}</small>`;
 }
-function choose(s,move){sel=s;info();if(move&&s&&s[0]=='p'){const p=pts()[s[1]];mz.to(p[2],p[3])}else draw()}
-function tap(e){
- if(view!='human'||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;
- const r=svg.getBoundingClientRect(),k=mz.v.w/r.width,x=mz.v.x+(e.clientX-r.left)*k,y=mz.v.y+(e.clientY-r.top)*k;let b=null,m=22*k;
+function choose(s,move){sel=s;info();if(move&&s&&s[0]!='r'){const p=s[0]=='t'?TOWNS[s[1]].slice(1):pts()[s[1]].slice(2);mz.to(p[0],p[1])}else draw()}
+// 指针下面是什么：先记号，再道路，再乡镇
+function under(e){
+ const r=svg.getBoundingClientRect(),k=mz.v.w/r.width,x=mz.v.x+(e.clientX-r.left)*k,y=mz.v.y+(e.clientY-r.top)*k;let b=null,m=(e.pointerType=='mouse'?14:22)*k;
  for(const a of shown){const d=Math.hypot(a.x-x,a.y-y);if(d<m){m=d;b=['p',a.i]}}
- if(!b){m=12*k;HUMAN[ERAS[cur].id].r.forEach((o,i)=>{for(const g of o[2].slice(1).split('M')){const q=g.split(' ').map(s=>s.split(',').map(Number));for(let j=1;j<q.length;j++){const[A,B]=[q[j-1],q[j]],dx=B[0]-A[0],dy=B[1]-A[1],u=Math.max(0,Math.min(1,((x-A[0])*dx+(y-A[1])*dy)/(dx*dx+dy*dy||1))),d=Math.hypot(A[0]+u*dx-x,A[1]+u*dy-y);if(d<m){m=d;b=['r',i]}}}})}
- choose(b);
+ if(!b){m=(e.pointerType=='mouse'?7:12)*k;HUMAN[ERAS[cur].id].r.forEach((o,i)=>{if(!off.has(o[0]))for(const q of roadPts(o)){for(let j=1;j<q.length;j++){const[A,B]=[q[j-1],q[j]],dx=B[0]-A[0],dy=B[1]-A[1],u=Math.max(0,Math.min(1,((x-A[0])*dx+(y-A[1])*dy)/(dx*dx+dy*dy||1))),d=Math.hypot(A[0]+u*dx-x,A[1]+u*dy-y);if(d<m){m=d;b=['r',i]}}}})}
+ if(!b&&twn()){const p=svg.createSVGPoint();p.x=x;p.y=y;const i=[...$('land').children].findIndex(g=>g.isPointInFill(p));if(i>=0)b=['t',i]}
+ return b;
+}
+const cache=new Map(),roadPts=o=>{if(!cache.has(o))cache.set(o,o[2].slice(1).split('M').map(g=>g.split(' ').map(s=>s.split(',').map(Number))));return cache.get(o)};
+function tap(e){if(view=='human'&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<=6)choose(under(e))}
+function hover(e){
+ if(e.pointerType!='mouse'||e.buttons||view!='human'){$('tip').hidden=true;return}
+ const b=under(e),r=$('mapbox').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;svg.style.cursor=b?'pointer':'';
+ [...$('land').children].forEach((g,i)=>g.classList.toggle('hot',!!b&&b[0]=='t'&&b[1]==i));
+ $('tip').hidden=!b;if(!b)return;
+ $('tip').textContent=b[0]=='t'?TOWNS[b[1]][0]:b[0]=='r'?HUMAN[ERAS[cur].id].r[b[1]][1]:pts()[b[1]][1];
+ $('tip').style.transform=`translate(${x>r.width-150?x-14:x+14}px,${Math.max(4,y-36)}px)`+(x>r.width-150?' translateX(-100%)':'');
 }
 let down=[0,0];
+svg.innerHTML=`<g id="near"><rect width="1450" height="1019" fill="#1f4844"/><image id="lo" href="relief.jpg" width="1450" height="1019"/><image id="hi" width="1450" height="1019"/><path d="${GEO.rivers}" fill="none" stroke="#8fd0d6" vector-effect="non-scaling-stroke" stroke-width="1.2" opacity=".6"/><path d="${GEO.tao}" fill="none" stroke="#bff0ea" vector-effect="non-scaling-stroke" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path id="near2" display="none" d="${LAND.near}" fill="none" stroke="#a9cdbb" stroke-width="1" stroke-dasharray="6 4 1 4" opacity=".5" vector-effect="non-scaling-stroke"/><g id="land"></g><path d="${GEO.county}" fill="none" stroke="#0d2421" stroke-width="5" opacity=".45" vector-effect="non-scaling-stroke"/><path d="${GEO.county}" fill="none" stroke="#f2f7f1" stroke-width="1.6" opacity=".8" vector-effect="non-scaling-stroke"/></g><defs>${Object.entries(LAND.rivers).map(([n,d])=>`<path id="rv-${n}" d="${d}"/>`).join('')}<path id="rv-tao1" d="M0,0"/></defs><g id="far" display="none">${china()}</g><g id="now" display="none" fill="none" stroke-linejoin="round">${['乡道','县道','省道','国道','高速公路','铁路'].map(c=>`<g data-c="${c}">${line(c,NOW.roads[c]||'')}</g>`).join('')}</g><g id="water"></g><g id="over"></g>`;
+const label=(x,y,t,s,k,c='',a='start')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}" font-size="${s*k}" stroke-width="${3.5*k}">${t}</text>`;
 function scale(k){const per=k*(far?1/CHINA.perKm:133.2/1450),n=[1,2,5,10,20,50,100,200,500,1000,2000].findLast(d=>d/per<=110)||1;$('scale').style.width=n/per+'px';$('scale').firstChild.textContent=n+' 公里'}
 function wide(k){
  const[x,y]=CHINA.min;let h='';
  for(const[n,a,b]of CHINA.cities){const link=n=='兰州'||n=='西安',left=n=='西宁'||n=='成都';if(link)h+=`<path d="M${x},${y}L${a},${b}" stroke="#ff6242" stroke-width="${2*k}" stroke-dasharray="${5*k} ${4*k}"/>`;h+=`<circle cx="${a}" cy="${b}" r="${3.5*k}" fill="#f2f7f1" stroke="#0d2421" stroke-width="${k}"/>`+label(a+(left?-7:7)*k,b+(n=='兰州'?-6:n=='成都'?16:5)*k,n,14,k,'',left?'end':'start')}
  return h+`<circle cx="${x}" cy="${y}" r="${7*k}" fill="#ff6242" stroke="#f2f7f1" stroke-width="${2.5*k}"/>`+label(x-13*k,y+15*k,'岷县',22,k,'name','end');
 }
-const town=k=>GEO.towns.map(([n,x,y])=>`<circle cx="${x}" cy="${y}" r="${2.5*k}" fill="#f2f7f1"/>`+label(x+6*k,y+4*k,n.replace(/[镇乡]$/,''),13,k)).join('');
+const town=k=>TOWNS.map(([n,x,y])=>`<circle cx="${x}" cy="${y}" r="${2.5*k}" fill="#f2f7f1"/>`+label(x+6*k,y+4*k,n.replace(/[镇乡]$/,''),13,k)).join('');
 function draw(){
  const e=ERAS[cur],k=mz.v.w/(svg.clientWidth||900),r=6*k,[cx,cy]=CITY;let h='';scale(k);if(mz.v.w<900&&!$('hi').hasAttribute('href'))$('hi').setAttribute('href','relief-hi.jpg');
- if(far)return $('over').innerHTML=wide(k);
- h+=view=='human'?label(36,432,'洮河',14,k):label(215,150,'洮河',14,k);
- if(view=='human'){h+=human(k);if(towns&&cur<15)h+=town(k);return $('over').innerHTML=h}
- if(towns||mz.v.w<700)h+=town(k);
+ if(far){$('water').innerHTML='';return $('over').innerHTML=wide(k)}
+ if(view=='human'){base();return $('over').innerHTML=human(k)}
+ rivers(k);
+ if(mz.v.w<700)h+=town(k);
  if(e.quake)for(const q of[40,85,140])h+=`<circle cx="600" cy="438" r="${q}" fill="none" stroke="#ff6242" stroke-width="${2*k}" opacity="${1-q/190}"/>`;
  if(e.route)h+=`<path d="${e.route}" fill="none" stroke="#ff6242" stroke-width="${3*k}" stroke-dasharray="${8*k} ${6*k}"/>`;
  for(const[x,y,t,g]of e.marks){const s=(g?'约 · ':'')+t,right=x>1050;h+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${g?'#142c2a':'#ff6242'}" stroke="#ff6242" stroke-width="${2.5*k}"/>`+(Math.hypot(x-cx,y-cy)<150&&x<=cx?label(x-11*k,y+(y>cy?22*k:-8*k),s,15,k,'','end'):label(x+(right?-11:11)*k,y+(y>960?-10*k:5*k),s,15,k,'',right?'end':'start'));}
@@ -182,7 +206,7 @@ function show(i,push=true){
  $('q').textContent=e.q?`“${e.q}”`:e.src;$('src').textContent=e.q?e.src:'据新闻报道与公开资料整理';
  $('who').textContent=e.who;$('act').textContent=e.act;$('form').innerHTML=`<b>这个时代的文体：${e.form[0]}</b>${e.form[1]}`;
  const n=PCOUNT[e.id];$('bio').href='people.html#'+(n&&!n.old?'new/':'')+e.id;$('bio').textContent=n?`读这一代的 ${n.old+n.new} 篇人物传`:'去看人物志';
- sel=null;if(far)look('human',false);key();$('now').setAttribute('display',view=='human'&&cur==15?'':'none');
+ sel=null;if(far)look('human',false);key();
  $('prev').disabled=cur==0;$('next').disabled=cur==ERAS.length-1;
  [...$('eras').children].forEach((b,j)=>b.setAttribute('aria-current',j==cur));
  const b=$('eras').children[cur],box=$('eras');box.scrollLeft=b.offsetLeft-box.offsetLeft-box.clientWidth/2+b.clientWidth/2;
@@ -191,13 +215,14 @@ function show(i,push=true){
  draw();
 }
 function look(v,redraw=true){
- view=v;far=v=='china';const hm=v=='human';$('near').setAttribute('display',far?'none':'');$('far').setAttribute('display',far?'':'none');$('now').setAttribute('display',hm&&cur==15?'':'none');$('mapbox').classList.toggle('flat',hm);
- for(const b of $('view').children)b.setAttribute('aria-pressed',b.dataset.v==v);$('key').hidden=!hm;$('whereis').hidden=!far;$('story').hidden=far;if(redraw)mz.reset();
+ view=v;far=v=='china';const hm=v=='human';$('near').setAttribute('display',far?'none':'');$('far').setAttribute('display',far?'':'none');$('mapbox').classList.toggle('flat',hm);
+ for(const b of $('view').children)b.setAttribute('aria-pressed',b.dataset.v==v);$('key').hidden=!hm;$('find').hidden=!hm;$('towns').hidden=!hm||cur==15;$('tip').hidden=true;$('whereis').hidden=!far;$('story').hidden=far;if(redraw){base();mz.reset()}
 }
 $('view').onclick=e=>{const b=e.target.closest('button');if(b)look(b.dataset.v)};
 $('find').onchange=e=>choose(e.target.value?[e.target.value[0],+e.target.value.slice(1)]:null,true);
 svg.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});svg.addEventListener('click',tap);
-const mz=zoomer(svg,1450,1019,8,draw,()=>far?CHINA.min:CITY),oz=zoomer($('oldmap'),1715,1156,5,v=>{const k=v.w/($('oldmap').clientWidth||900);$('pin').setAttribute('r',44);$('pin').setAttribute('stroke-width',4*k)},()=>[+$('pin').getAttribute('cx'),+$('pin').getAttribute('cy')]);
+{const m=GEO.tao.slice(1).split('M').map(g=>g.split(' ').map(q=>q.split(',').map(Number))).flat().filter(([x,y])=>x>-20&&x<175&&y>300&&y<480).sort((a,b)=>a[0]-b[0]);if(m.length>8){const w=[];for(let x=0;x<170;x+=28){const g=m.filter(q=>Math.abs(q[0]-x)<16);if(g.length)w.push([x,Math.min(...g.map(q=>q[1]))])}$('rv-tao1').setAttribute('d','M'+w.map((q,i)=>i?`${q[0]},${q[1]}`:q.join()).join(' '))}}
+const mz=zoomer(svg,1450,1019,12,draw,()=>far?CHINA.min:CITY),oz=zoomer($('oldmap'),1715,1156,5,v=>{const k=v.w/($('oldmap').clientWidth||900);$('pin').setAttribute('r',44);$('pin').setAttribute('stroke-width',4*k)},()=>[+$('pin').getAttribute('cx'),+$('pin').getAttribute('cy')]);
 $('eras').innerHTML=ERAS.map(e=>`<button>${e.n}<i>${e.y}</i></button>`).join('');
 const A=-280,Z=2026;
 $('rows').innerHTML=NAMES.map(([n,a,b,t])=>`<button><b>${n}</b><span><i style="left:${(a-A)/(Z-A)*100}%;width:${(b-a)/(Z-A)*100}%"></i></span><em>${yr(a)}—${b==2026?'今':b}　${t}</em></button>`).join('');
@@ -208,7 +233,10 @@ const at=(el,f)=>el.addEventListener('click',e=>{const b=e.target.closest('butto
 at($('eras'),show);at($('oldb'),pick);at($('plates'),turn);
 at($('rows'),i=>{show(ERAS.findIndex(e=>e.id==NAMES[i][4]));$('hero').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 $('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
-$('towns').onclick=()=>{towns=!towns;$('towns').setAttribute('aria-pressed',towns);$('towns').textContent=towns?'隐藏今日乡镇':'显示今日乡镇';draw()};
+$('towns').onclick=()=>{towns=!towns;if(!towns&&sel&&sel[0]=='t')sel=null;key();draw()};
+$('legend').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;off.has(c)?off.delete(c):off.add(c);b.setAttribute('aria-pressed',!off.has(c));if(sel&&sel[0]!='t')sel=null,info();draw()};
+$('pick').onclick=e=>{const b=e.target.closest('.hist button');if(!b)return;const i=+b.dataset.i;off.clear();show(ERAS.findIndex(x=>x.id==b.dataset.e));choose(['p',i],true)};
+svg.addEventListener('pointermove',hover);svg.addEventListener('pointerleave',()=>{$('tip').hidden=true;for(const g of $('land').children)g.classList.remove('hot')});
 addEventListener('keydown',e=>{if(e.target.matches('select'))return;if(e.key=='ArrowLeft')show(cur-1);if(e.key=='ArrowRight')show(cur+1)});
 const go=()=>{const i=ERAS.findIndex(e=>'#'+e.id==location.hash);show(i<0?9:i,i>=0)};
 addEventListener('hashchange',go);turn(0);look('human',false);go();

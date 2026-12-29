@@ -11,6 +11,7 @@ from mapgrid import GX0, GY0, H, KM, NX, NY, STEP, W, xy
 
 ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / '00_总资料/人文图'
+SEAT = {'岷阳镇': (104.0342, 34.4394)}   # 乡镇驻地：同名地点取今地名.json，查不到的写在这里
 LI = .576   # 清代一里合公里
 errors = []
 rows = lambda f: list(csv.DictReader(open(D / f, encoding='utf-8')))
@@ -122,6 +123,13 @@ def rdp(p, t=.5):
     d = [abs((bx - ax) * (ay - y) - (ax - x) * (by - ay)) / L if L > 1e-9 else math.hypot(x - ax, y - ay) for x, y in p]
     m = max(range(len(p)), key=d.__getitem__)
     return [p[0], p[-1]] if d[m] < t else rdp(p[:m + 1], t)[:-1] + rdp(p[m:], t)
+def chaikin(p, n=2):
+    """削角，让折线变圆顺。"""
+    for _ in range(n):
+        q = [p[0]]
+        for a, b in zip(p, p[1:]): q += [(a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25), (a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75)]
+        p = q + [p[-1]]
+    return p
 num = lambda v: f'{v:.1f}'.rstrip('0').rstrip('.')
 path_d = lambda p: 'M' + ' '.join(f'{num(a)},{num(b)}' for a, b in p)
 
@@ -133,7 +141,7 @@ def road_paths(spec):
             a, b = cut.split('>'); ns = [s for s, _ in legs]; legs = legs[ns.index(a):ns.index(b) + 1]; legs = [(legs[0][0], [P[legs[0][0]]])] + legs[1:]
         p = []
         for _, q in legs: p += q if not p else q[1:]
-        out.append(rdp(p))
+        out.append(rdp(chaikin(rdp(p, .9)), .15))
     return out
 
 # ---------- 出处 ----------
@@ -163,7 +171,28 @@ for r in rows('道路.csv'):
     if r['类别'] not in KINDS or None in r: errors.append(f'道路这一行有误：{r}'); continue
     try: ps = road_paths(r['路线段'])
     except Exception as e: errors.append(f"道路 {r['时代']} {r['名称']}：{e!r}"); continue
-    H_[r['时代']]['r'].append([r['类别'], r['名称'], ''.join(map(path_d, ps)), r['说明'], source(r['出处'])])
+    ends = []                                           # 路的去向，写在它离开图面的地方
+    for txt, q in zip(r['去向'].split(';'), ps):
+        if txt: inn = [a for a in q if 0 <= a[0] <= W and 0 <= a[1] <= H]; ends.append([txt, round(inn[-1][0]), round(inn[-1][1])])
+    H_[r['时代']]['r'].append([r['类别'], r['名称'], ''.join(map(path_d, ps)), r['说明'], source(r['出处']), ends])
+
+# ---------- 乡镇：边界、面积，以及历代落在这片地方的地名 ----------
+def inside(x, y, ring):
+    c = False
+    for (ax, ay), (bx, by) in zip(ring, ring[1:]):
+        if (ay > y) != (by > y) and x < (bx - ax) * (y - ay) / (by - ay) + ax: c = not c
+    return c
+border = json.loads((D / '底图/界线.json').read_text()); places = {n: (a, b) for n, k, a, b in json.loads((D / '底图/今地名.json').read_text()) if k == 'town'}
+towns = []
+for n, tone, area, rings in border['towns']:
+    lon, lat = SEAT.get(n) or places[n]; x, y = xy(lon, lat); hist = {}
+    for e in ERA[-2::-1]:
+        for i, p in enumerate(H_[e]['p']):
+            if any(inside(p[2], p[3], g) for g in rings): hist.setdefault(e, []).append([p[1], i])
+    cx, cy = P['县政府']; far = math.hypot(x - cx, y - cy) * KM
+    towns.append([n, round(x, 1), round(y, 1), tone, area, round(far), ''.join(path_d(rdp(g, .4)) + 'Z' for g in rings), hist])
+river_names = {n: path_d(p if p[0][0] < p[-1][0] else p[::-1]) for n, p in border['rivers'].items() if n in ('岷江', '迭藏河', '漳河', '榜沙河', '耳阳河', '燕子河', '龙川河', '白龙江')}
+near = ''.join(path_d(rdp(p, .8)) for p in border['near'])
 
 # ---------- 今天的路 ----------
 NAME = {'motorway': '高速公路', 'trunk': '国道', 'primary': '省道', 'secondary': '县道', 'tertiary': '乡道', 'rail': '铁路'}
@@ -185,7 +214,7 @@ uniq = {(a, b, s): k for _, a, b, s, _, k in checks}
 fit = sum(.7 <= k <= 1.4 for k in uniq.values())
 if errors: sys.exit('有错，没有生成：\n' + '\n'.join(dict.fromkeys(errors)))
 js = dict(ensure_ascii=False, separators=(',', ':'))
-(ROOT / 'web/human.js').write_text('// 由 tools/build_maps.py 从 00_总资料/人文图/*.csv 生成，不要手改\nconst HUMAN=' + json.dumps(H_, **js) + ';\nconst HFIT=' + json.dumps([fit, len(uniq)]) + ';\nconst HSRC=' + json.dumps(used, **js) + ';\nconst NOW=' + json.dumps(dict(roads=now, refs=shields), **js) + ';\n', encoding='utf-8')
+(ROOT / 'web/human.js').write_text('// 由 tools/build_maps.py 从 00_总资料/人文图/*.csv 生成，不要手改\nconst HUMAN=' + json.dumps(H_, **js) + ';\nconst HFIT=' + json.dumps([fit, len(uniq)]) + ';\nconst HSRC=' + json.dumps(used, **js) + ';\nconst TOWNS=' + json.dumps(towns, **js) + ';\nconst LAND=' + json.dumps(dict(near=near, rivers=river_names), **js) + ';\nconst NOW=' + json.dumps(dict(roads=now, refs=shields), **js) + ';\n', encoding='utf-8')
 
 # ---------- 校核表 ----------
 t = ['# 里程校核表', '', '由 `tools/build_maps.py` 生成，不要手改。', '', '把志书里数同图上推算路线的长度对比。清代一里按 0.576 公里算；“比值”是图上长度除以志书里数折合的长度。', '',
