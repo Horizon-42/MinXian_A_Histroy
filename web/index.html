@@ -25,6 +25,7 @@ header a,#bio{color:var(--ink);display:inline-flex;align-items:center;min-height
 #bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 #view{display:flex;border:1px solid var(--jade);border-radius:4px;overflow:hidden}#view button{padding:0 16px;font-size:15px}#view button+button{border-left:1px solid var(--jade)}#view [aria-pressed=true],#towns[aria-pressed=true]{background:var(--jade);color:var(--dark);font-weight:700}
 #towns{border:1px solid var(--jade);border-radius:4px;padding:0 14px;font-size:15px}#towns:hover{background:#2a5a54}#towns[aria-pressed=true]:hover{background:var(--pale)}
+#note{position:absolute;right:12px;top:12px;max-width:min(300px,46%);padding:8px 12px;border-radius:4px;border-left:3px solid var(--red);background:#10302ce6;font-size:14px;line-height:1.5}#note b{display:block}#note span{color:var(--pale)}#note a{color:var(--ink)}
 #tip{position:absolute;left:0;top:0;padding:4px 10px;border-radius:4px;background:var(--ink);color:var(--dark);font-size:14px;font-weight:700;white-space:nowrap;pointer-events:none}
 #land path{transition:fill-opacity .15s}#land .hot{fill-opacity:.42}
 #map .river{fill:#bdeaf0;font-family:"Noto Serif SC","Songti SC",serif;font-weight:600}#map .side{fill:#a9cdbb;fill-opacity:.65;stroke-opacity:.5;font-family:"Noto Serif SC","Songti SC",serif;letter-spacing:.1em}#map .now{fill:#a9cdbb}#map .way{fill:#ffd894;font-weight:700}
@@ -61,7 +62,7 @@ nav{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}nav a{margin-righ
 footer{font-size:14px;color:var(--jade)}footer .in{display:grid;gap:10px}footer a{color:var(--ink)}footer p{max-width:90ch}
 @media(min-width:1121px) and (min-aspect-ratio:29/20) and (max-aspect-ratio:7/4),(min-width:1121px) and (max-width:1399px) and (min-aspect-ratio:29/20) and (max-aspect-ratio:19/10),(min-width:1121px) and (max-width:1250px) and (min-aspect-ratio:29/20){#hero,#hero.far{grid-template:minmax(0,1fr) auto/min(100vw - 400px,(var(--h) - 80px)*1.423) minmax(0,1fr)}#tell{grid-area:1/2/3/3}#key{min-height:80px;padding:8px}#legend{flex-flow:row wrap}#hero.far #mapbox{grid-row:1/3}.ramp{flex-direction:column;height:auto;width:min(460px,100%);gap:6px;margin:0;padding:4px 30px 4px 22px}.ramp i{width:100%;height:14px;background:linear-gradient(90deg,var(--ramp))}.ramp u{left:var(--p);right:auto;top:-5px;bottom:-5px;width:3px;height:auto;margin:0}.ramp ol{flex:none;height:14px;font-size:13px}.ramp li{bottom:auto;left:var(--p);transform:translateX(-50%)}}
 @media(max-width:1120px),(max-aspect-ratio:29/20){header{flex-wrap:wrap}h1{margin-right:auto}#bar{order:1;flex:1 0 100%}header>button{margin-left:0}#hero,#hero.far{grid-template-columns:minmax(0,1fr)}#mapbox{width:min(100%,62vh*1.423);justify-self:center}#key{padding:6px 8px}#legend{flex-flow:row wrap}#legend button,#legend span{min-height:36px;padding:0 7px}#pick{order:-1;border:0;margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid #4d7b72}#eras{display:flex;overflow-x:auto}#eras button{flex:0 0 84px}#tell{align-content:start}.ramp{flex-direction:column;height:auto;width:min(460px,100%);gap:6px;margin:0;padding:4px 30px 4px 22px}.ramp i{width:100%;height:14px;background:linear-gradient(90deg,var(--ramp))}.ramp u{left:var(--p);right:auto;top:-5px;bottom:-5px;width:3px;height:auto;margin:0}.ramp ol{flex:none;height:14px;font-size:13px}.ramp li{bottom:auto;left:var(--p);transform:translateX(-50%)}}
-@media(max-width:600px){.zoom button:disabled{display:none}header{justify-content:space-between}#view{flex:1 0 100%}#view button{flex:1;padding:0 4px}#find{margin:0;flex:1}.sub{display:none!important}header{gap:8px 14px}#rows button{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding-block:8px}#rows span{grid-column:1/-1;grid-row:2;height:12px}#rows em{text-align:right;font-size:13px}}
+@media(max-width:600px){#note{right:8px;top:8px;padding:4px 8px;font-size:13px}#note span{display:none}.zoom button:disabled{display:none}header{justify-content:space-between}#view{flex:1 0 100%}#view button{flex:1;padding:0 4px}#find{margin:0;flex:1}.sub{display:none!important}header{gap:8px 14px}#rows button{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding-block:8px}#rows span{grid-column:1/-1;grid-row:2;height:12px}#rows em{text-align:right;font-size:13px}}
 @media(min-width:1121px) and (max-height:660px){#form{display:none}}
 @media(min-width:1121px) and (max-width:1330px){.sub{display:none!important}}
 @media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
@@ -72,7 +73,7 @@ footer{font-size:14px;color:var(--jade)}footer .in{display:grid;gap:10px}footer 
 <main>
 <section id="hero" aria-label="历史地图">
 <div class="zoom flat" id="mapbox"><svg id="map" viewBox="0 0 1450 1019" role="img" aria-label="岷县历史地图，洮河自西流入，在县城处折向北"></svg>
-<div id="scale"><span></span></div><div id="tip" hidden></div><div class="tools"><button data-z="2" aria-label="放大地图">放大</button><button data-z=".5" aria-label="缩小地图">缩小</button><button data-z="0">复原</button></div></div>
+<div id="scale"><span></span></div><div id="tip" hidden></div><div id="note" hidden></div><div class="tools"><button data-z="2" aria-label="放大地图">放大</button><button data-z=".5" aria-label="缩小地图">缩小</button><button data-z="0">复原</button></div></div>
 <div id="key"><div id="legend" aria-label="图例"></div></div>
 <div id="tell"><div id="whereis" hidden><small>甘肃省定西市</small><div class="place">岷县</div><p>位于甘肃南部，洮河中游，青藏高原东缘。古称临洮、溢乐、岷州。</p><p>按直线算，在兰州正南约 <b>180</b> 公里，西安正西约 <b>450</b> 公里。</p><p id="wasname"></p></div><div id="story" aria-live="polite"><small id="when"></small><div class="place" id="place"></div><blockquote id="q"></blockquote><small id="src"></small><h3 id="who"></h3><p id="act"></p><p id="form"></p><nav><a id="bio"></a><button id="prev">上一代</button><button id="next">下一代</button></nav></div><div id="pick" aria-live="polite"></div><div id="popbox" hidden><div id="popin" aria-live="polite"></div><div class="two-b"><button id="popmore">看历代人口变化</button><button id="popnow">看今天的热力图</button></div></div></div>
 </section>
@@ -216,7 +217,7 @@ function draw(){
  if(view=='human'){base();return $('over').innerHTML=human(k)}
  rivers(k);
  if(nowpop())return $('over').innerHTML=popmap(k);
- if(view=='pop')return $('over').innerHTML=POPD[e.id][1]=='不详'?'':`<rect x="${cx-7*k}" y="${cy-7*k}" width="${14*k}" height="${14*k}" fill="#ff6242" stroke="#f2f7f1" stroke-width="${2.5*k}"/>`+label(cx+14*k,cy+22*k,e.place,26,k,'name');
+ if(view=='pop')return $('over').innerHTML=POPD[e.id][1]=='不详'?'':sites(k)+`<rect x="${cx-7*k}" y="${cy-7*k}" width="${14*k}" height="${14*k}" fill="#ff6242" stroke="#f2f7f1" stroke-width="${2.5*k}"/>`+label(cx+14*k,cy+22*k,e.place,26,k,'name');
  if(mz.v.w<700)h+=town(k);
  if(e.quake)for(const q of[40,85,140])h+=`<circle cx="600" cy="438" r="${q}" fill="none" stroke="#ff6242" stroke-width="${2*k}" opacity="${1-q/190}"/>`;
  if(e.route)h+=`<path d="${e.route}" fill="none" stroke="#ff6242" stroke-width="${3*k}" stroke-dasharray="${8*k} ${6*k}"/>`;
@@ -240,7 +241,7 @@ function show(i,push=true){
 }
 function look(v,redraw=true){
  const was=view;view=v;far=v=='china';const hm=v=='human',pp=v=='pop';if(pp||was=='pop')sel=null;$('near').setAttribute('display',far?'none':'');$('far').setAttribute('display',far?'':'none');$('mapbox').classList.toggle('flat',hm||pp);
- if(!pp){$('heat').setAttribute('display','none');$('flat').setAttribute('display','none')}
+ if(!pp){$('heat').setAttribute('display','none');$('flat').setAttribute('display','none');$('note').hidden=true}
  for(const b of $('view').children)b.setAttribute('aria-pressed',b.dataset.v==v);$('key').hidden=!hm&&!pp;$('pick').hidden=!hm;$('popbox').hidden=!pp;$('hero').classList.toggle('far',!hm&&!pp);$('find').hidden=!hm&&!pp;$('towns').hidden=!hm||cur==15;$('tip').hidden=true;$('whereis').hidden=!far;$('story').hidden=far||pp;
  if(pp)popview();else if(hm&&redraw)key();
  if(redraw){base();mz.reset()}
@@ -274,21 +275,29 @@ $('hero').style.setProperty('--ramp',RAMP[1].map(([t,c])=>`rgba(${c.slice(0,3)},
 const nowpop=()=>view=='pop'&&cur==15;
 function popview(){
  const now=cur==15,d=POPD[ERAS[cur].id],[t,c]=tone(d[0]);
- $('heat').setAttribute('display',now?'':'none');if(now)$('heat').setAttribute('href','density.webp');
- $('flat').setAttribute('display',now?'none':'');$('flat').setAttribute('fill',c);
+ const img=now?'density.webp':d[5];$('heat').setAttribute('display',img?'':'none');if(img)$('heat').setAttribute('href',img);
+ $('flat').setAttribute('display',img?'none':'');$('flat').setAttribute('fill',c);
  $('find').hidden=!now;$('find').innerHTML='<option value="">查乡镇</option>'+TOWNS.map((t,i)=>`<option value="t${i}">${t[0]}</option>`).join('');
  $('land').innerHTML=now?land():'';base();
- $('legend').innerHTML=`<span class="unit">人／平方公里</span><div class="ramp"><i>${now||d[1]=='不详'?'':`<u style="--p:${(t*100).toFixed(1)}%"></u>`}</i><ol>${[3000,1000,300,100,30,10,3,1].map(x=>`<li style="--p:${(Math.log(x)/Math.log(RAMP[0])*100).toFixed(1)}%">${x==3000?'3000 以上':x==1?'1 以下':x}</li>`).join('')}</ol></div>`;
- $('popnow').hidden=now;popinfo();
+ $('legend').innerHTML=`<span class="unit">人／平方公里</span><div class="ramp"><i>${img||d[1]=='不详'?'':`<u style="--p:${(t*100).toFixed(1)}%"></u>`}</i><ol>${[3000,1000,300,100,30,10,3,1].map(x=>`<li style="--p:${(Math.log(x)/Math.log(RAMP[0])*100).toFixed(1)}%">${x==3000?'3000 以上':x==1?'1 以下':x}</li>`).join('')}</ol></div>`;
+ $('popnow').hidden=now;$('note').hidden=now;
+ $('note').innerHTML=img?`<b>推算分布，不是史料记载</b><span>${{记载:'人数出自史书',折算:'人数由史书户数折算',推算:'人数按前后两次记载估计'}[d[1]]}；人住在哪里，按地形和当时的地点推算。<a href="method.html#spread">怎么推算的</a></span>`:'<b>均匀铺色，不是真实分布</b><span>这一代的线索太少，推算不出人住在哪里。</span>';popinfo();
 }
 function popinfo(){
- if(cur<15){const e=ERAS[cur],[v,how,n,note,ends]=POPD[e.id],nm=k=>k[2]=='today'?`${k[0]} 年`:ERAS.find(x=>x.id==k[2]).n.replace(/^(.)$/,'$1代');
-  $('popin').innerHTML=`<small>${e.n}，${e.place}</small><div class="place">${how=='推算'||how=='不详'?'人数不详':'约 '+wan(n)+'人'}</div><blockquote>${how=='不详'?'只知道有人在这里生活。':how=='推算'?`${nm(ends[0])}约 ${wan(ends[0][1])}，${nm(ends[1])}约 ${wan(ends[1][1])}，图上的深浅取在两者之间。`:`平均每平方公里约 ${Math.round(v)} 人。`}</blockquote><p>${note||'这一代没有留下当地的人数。深浅按年份推算，只表示大致的多少。'}</p><p>没有记载说明人住在哪里，所以在今天的县界内均匀铺开。真实的聚落应当多在河谷。</p>`;return}
+ if(cur<15){const e=ERAS[cur],[v,how,n,note,ends,img]=POPD[e.id],nm=k=>k[2]=='today'?`${k[0]} 年`:ERAS.find(x=>x.id==k[2]).n.replace(/^(.)$/,'$1代');
+  $('popin').innerHTML=`<small>${e.n}，${e.place}</small><div class="place">${how=='推算'||how=='不详'?'人数不详':'约 '+wan(n)+'人'}</div><blockquote>${how=='不详'?'只知道有人在这里生活。':how=='推算'?`${nm(ends[0])}约 ${wan(ends[0][1])}，${nm(ends[1])}约 ${wan(ends[1][1])}，图上的总数取在两者之间。`:`平均每平方公里约 ${Math.round(v)} 人。`}</blockquote><p>${note||'这一代没有留下当地的人数。总数按年份推算，只能看个大概。'}</p><p>${img?'史书没有写人住在哪里。图上先把一部分人放在当时的治所、寨堡、集镇等处，其余按离河远近和地势高低铺开。这里假定古人挑选住处的习惯与今天相近。<a href="method.html#spread">推算的办法和检验</a>':'没有记载说明人住在哪里，所以在今天的县界内均匀铺开。真实的聚落应当多在河谷。'}</p>`;return}
  $('find').value=sel?sel.join(''):'';const area=TOWNS.reduce((a,t)=>a+t[4],0),all=TOWNS.reduce((a,t)=>a+POPT[t[0]][1],0);
  if(sel){const t=TOWNS[sel[1]],[a,b]=POPT[t[0]],d=b-a,rank=[...TOWNS].sort((p,q)=>dens(q)-dens(p)).indexOf(t)+1;
   $('popin').innerHTML=`<small>2020 年普查，常住人口</small><div class="place">${t[0]}</div><blockquote>${b} 人，每平方公里 ${dens(t)} 人</blockquote><p>疏密在 18 个乡镇里排第 ${rank}。面积约 ${t[4]} 平方公里。</p><p>2010 年是 ${a} 人，十年${d<0?'减少':'增加'} ${Math.abs(d)} 人，${d<0?'降':'升'}了 ${Math.round(Math.abs(d)/a*100)}%。</p>`;return}
  const core=['岷阳镇','十里镇'].map(n=>TOWNS.find(t=>t[0]==n)),cp=core.reduce((a,t)=>a+POPT[t[0]][1],0),ca=core.reduce((a,t)=>a+t[4],0),low=[...TOWNS].sort((p,q)=>dens(p)-dens(q))[0];
  $('popin').innerHTML=`<small>2020 年普查，常住人口</small><div class="place">${wan(all)}人</div><blockquote>平均每平方公里 ${Math.round(all/area)} 人，大多聚在洮河两岸。</blockquote><p>岷阳、十里两镇只占全县 ${(ca/area*100).toFixed(0)}% 的土地，住着 ${(cp/all*100).toFixed(0)}% 的人。最稀的是${low[0]}，每平方公里只有 ${dens(low)} 人。</p><p>点一个乡镇，看它的人口和十年变化。</p><small>乡镇总数来自普查；乡镇内部的分布取自 <a href="https://hub.worldpop.org/">WorldPop</a> 2020 年 1 公里格网，是模型估算。</small>`;
+}
+// 参与推算的地点：小点和名字，挤不下的只留点
+function sites(k){
+ const P=POPD[ERAS[cur].id][6]||[],v=mz.v,[cx,cy]=CITY,box=[[cx-12*k,cy-12*k,cx+(20+ERAS[cur].place.length*27)*k,cy+30*k],[v.x+v.w-204*k,v.y+v.h-62*k,v.x+v.w,v.y+v.h]];let h='',t='';
+ for(const i of P){const[c,n,x,y]=pts()[i];if(c=='治所'||Math.hypot(x-cx,y-cy)<9*k)continue;h+=`<circle cx="${x}" cy="${y}" r="${3*k}" fill="#f2f7f1" stroke="#0d2421" stroke-width="${1.4*k}"/>`;const w=n.length*13*k;
+  for(const[a,an]of[[x+7*k,'start'],[x-7*k,'end']]){const l=an=='start'?a:a-w,r=[l,y-9*k,l+w,y+9*k];if(r[0]<v.x||r[2]>v.x+v.w||box.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1]))continue;box.push(r);t+=label(a,y+4.5*k,n,13,k,'',an);break}}
+ return h+t;
 }
 function popmap(k){
  const v=mz.v,box=[[v.x+v.w-204*k,v.y+v.h-62*k,v.x+v.w,v.y+v.h]];let h='',t='';

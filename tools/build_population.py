@@ -27,6 +27,16 @@ for i, y in enumerate((2010, 2020)):
     s = sum(t[i] for t in towns.values()); c = next((h[5] for h in hist if h[0] == y), None)
     if s != c: bad.append(f'{y} 年乡镇合计 {s}，与全县 {c} 不符')
 # 历代密度：没有数字的朝代，按年份在前后两次数字之间取值（对数内插），只用来定颜色
+hum = (ROOT / 'web/human.js').read_text(encoding='utf-8'); HUMAN = json.JSONDecoder().raw_decode(hum[hum.index('const HUMAN=') + 12:])[0]
+cats = {r['类别'] for r in rows('推算权重.csv')}
+def inside(x, y):                                                  # 点是否在今天的县界内
+    for t in borders:
+        for g in t[3]:
+            c = False
+            for (ax, ay), (bx, by) in zip(g, g[1:] + g[:1]):
+                if (ay > y) != (by > y) and x < (bx - ax) * (y - ay) / (by - ay) + ax: c = not c
+            if c: return True
+    return False
 R = rows('历代密度.csv'); known = [(int(r['年']), int(r['人数']), r['时代']) for r in R if r['人数']]; density = {}
 if [r['时代'] for r in R] != re.findall(r"\bid:'([a-z-]+)'", (ROOT / 'web/data.js').read_text(encoding='utf-8')): bad.append('历代密度.csv 的时代与网站不一致')
 known = sorted(known + [(h[0], h[5], h[2]) for h in hist if h[0] == 1996])
@@ -39,6 +49,10 @@ for r in R:
         a, b = max(k for k in known if k[0] < y), min(k for k in known if k[0] > y); ends = [a, b]
         n = math.exp(math.log(a[1]) + (math.log(b[1]) - math.log(a[1])) * (y - a[0]) / (b[0] - a[0]))
     density[r['时代']] = [round(n / area, 1) if n else 1, how, num(r['人数']), r['说明'], ends]
+    if how in ('记载', '折算', '推算'):                           # 有推算热力图的朝代：图名，和参与推算的地点
+        img = f'density-{r["时代"]}.webp'
+        if not (ROOT / 'web' / img).exists(): bad.append(f'缺 web/{img}，先跑 tools/prepare_history_density.py')
+        density[r['时代']] += [img, [i for i, p in enumerate(HUMAN[r['时代']]['p']) if p[0] in cats and inside(p[2], p[3])]]
 if bad: sys.exit('\n'.join(bad))
 js = dict(ensure_ascii=False, separators=(',', ':'))
 (ROOT / 'web/population.js').write_text('// 由 tools/build_population.py 生成，不要手改\nconst POPH=' + json.dumps(hist, **js) + ';\nconst POPT=' + json.dumps(towns, **js) + ';\nconst POPD=' + json.dumps(density, **js) + ';\nconst RAMP=' + json.dumps([DENSITY_MAX, RAMP], **js) + ';\n', encoding='utf-8')
