@@ -2,7 +2,7 @@ name: 部署岷县史图
 on:
   push:
     branches: [main]
-    paths: ['web/**', '*/02_人物小传/史书原传/**', '*/03_正文/**', 'tools/build_people.py', '.github/workflows/pages.yml']
+    paths: ['web/**', '*/02_人物小传/史书原传/**', '*/03_正文/**', 'tools/build_people.py', 'tools/build_maps.py', '00_总资料/人文图/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,6 +23,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install opencc-python-reimplemented==0.1.7 && python tools/build_people.py
+      - run: python tools/build_maps.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

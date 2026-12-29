@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>人文图的画法 · 岷县史图</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&display=swap">
+<style>
+:root{--deep:#142c2a;--stone:#1f4844;--jade:#a9cdbb;--ink:#f2f7f1;--red:#ff6242;--pale:#d5e4d9;--dark:#10302c}
+*{box-sizing:border-box;min-width:0}body{margin:0;color-scheme:dark;background:var(--deep);color:var(--ink);font:17px/1.8 "Noto Sans SC","PingFang SC",sans-serif}
+h1,h2{font-family:"Noto Serif SC","Songti SC",serif;font-weight:900;line-height:1.2;margin:0;text-wrap:balance}h1{font-size:clamp(34px,5vw,54px)}h2{font-size:clamp(24px,3vw,32px);margin-top:56px}
+a{color:var(--ink)}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+header{padding:16px max(2.4vw,16px)}header a{display:inline-flex;align-items:center;min-height:44px}
+main{max-width:46rem;margin:auto;padding:24px 16px 80px}p{margin:16px 0 0}
+dl{margin:20px 0 0;border-top:1px solid #4d7b72}dl div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 16px;padding:12px 0;border-bottom:1px solid #35605a}dt{font-weight:700}dd{margin:0;color:var(--pale)}
+@media(max-width:600px){dl div{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><a href="index.html">回到地图</a></header>
+<main class="doc"><h1>人文图怎么画出来的</h1>
+<p>岷县没有留下成套的古代地图。这里的每一张人文图，都是先从今天的地名和道路出发，再用志书里的里数一代一代往前推。</p>
+<h2>先画今天，再往前推</h2>
+<p>今天的道路、铁路和村镇有实测数据。清代两部州志写明了从州城出发的八个方向，每一站都记着里数，许多站名今天还在用。所以清代的图最密，它也成了更早各代的底子。</p>
+<p>再往前，记载越来越少。宋代留下寨堡的方向和里数，唐代留下州县之间的里数，秦汉以前只剩一两处地名。没有记载的地方就空着，不去补画。</p>
+<h2>一个地名怎样落到图上</h2>
+<p>先找今天同名的村镇。茶埠、梅川、三十里铺、哈达铺、脚力铺都能对上，画成实心。</p>
+<p>找不到今地名的，看它在哪两站之间、相隔多少里，再沿路按比例落点，画成空心。比如酒店驿离州城九十里，前后都有能对上的地名，误差大约在几公里以内。</p>
+<h2>路为什么是虚线</h2>
+<p>志书只说从哪里到哪里，不说路怎么弯。图上的走向由地形推算：在相邻两站之间，找一条最省力的走法，尽量沿河谷，避开陡坡；今天仍有公路的河谷，也算作旧路可能经过的地方。它表示大致方向，不能当作实测的古道。</p>
+<p>推算出的长度可以反过来检验志书。<span id="fit"></span></p>
+<h2>几处记载对不上</h2>
+<dl>
+<div><dt>西津驿</dt><dd>清初的书说在城西四十里，雍正以后的《甘肃通志》记在城南一百二十里，《一统志》又说在西南九十里。驿站可能迁过，图上把前两处分别标出。</dd></div>
+<div><dt>酒店驿</dt><dd>《读史方舆纪要》说离城四十里，清代志书都说九十里。九十里能与前后各站接上，图上用九十里。</dd></div>
+<div><dt>铁城堡</dt><dd>《元丰九域志》说在州东八十里，今天的遗址却在西北的维新镇。图上用遗址的位置。</dd></div>
+<div><dt>索西城</dt><dd>今人多认为在梅川旧城，《明一统志》说在城东南九十里。图上用梅川。</dd></div>
+<div><dt>长城起点</dt><dd>唐代地志说在县西二十里，也有学者主张在今天的临洮县。图上用唐代的说法。</dd></div>
+</dl>
+<h2>每一代依据什么</h2><dl id="eras"></dl>
+<h2>查数据、提意见</h2>
+<p>每个地点、每段路的出处和坐标都公开在<a href="https://github.com/horizon-42/MinXian_A_Histroy/tree/main/00_总资料/人文图">项目仓库</a>里，其中有一张<a href="https://github.com/horizon-42/MinXian_A_Histroy/blob/main/00_总资料/人文图/校核表.md">里程校核表</a>。如果你熟悉当地的老路、老地名，欢迎<a href="https://github.com/horizon-42/MinXian_A_Histroy/issues">留言指正</a>。</p>
+</main>
+<script src="data.js"></script><script src="human.js"></script>
+<script>
+document.getElementById('fit').textContent=`能比较的 ${HFIT[1]} 段路里，有 ${HFIT[0]} 段与志书里数大致相合，其余 ${HFIT[1]-HFIT[0]} 段差得较多，有的是两站太近，有的可能是地名定错，还需要再查。`;
+document.getElementById('eras').innerHTML=ERAS.slice().reverse().map(e=>`<div><dt><a href="index.html#${e.id}">${e.n}</a></dt><dd>${HUMAN[e.id].t}</dd></div>`).join('');
+</script></body></html>
