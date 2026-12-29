@@ -9,7 +9,7 @@ import csv, json, math, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
-from mapgrid import H, KM, W
+from mapgrid import DENSITY_MAX, H, KM, RAMP, W
 ROOT = Path(__file__).resolve().parent.parent
 Image.MAX_IMAGE_PIXELS = None
 S, X0, Y0 = 1 / 120, 73.55708304727315, 53.56624996993054          # 格网分辨率与左上角
@@ -34,9 +34,8 @@ for n, tone, area, rings in json.loads((ROOT / '00_总资料/人文图/底图/�
 b = out                                                                                    # 约 400 米的平滑
 k = np.exp(-np.arange(-12, 13) ** 2 / 32.); k /= k.sum()
 for ax in (0, 1): b = np.apply_along_axis(lambda a: np.convolve(a, k, 'same'), ax, b)
-t = np.clip(np.log(np.maximum(b, 1) / 10) / math.log(300), 0, 1)                          # 10 → 3000 人，对数
-stops = np.array([[31, 72, 68, 0], [110, 84, 44, 150], [190, 125, 50, 205], [240, 182, 90, 230], [255, 240, 205, 245]], float)
-rgba = np.stack([np.interp(t, [0, .25, .5, .75, 1], stops[:, i]) for i in range(4)], -1)
+t = np.clip(np.log(np.maximum(b, 1)) / math.log(DENSITY_MAX), 0, 1)                       # 1 → 3000 人，对数
+rgba = np.stack([np.interp(t, [p for p, _ in RAMP], [c[i] for _, c in RAMP]) for i in range(4)], -1)
 rgba[..., 3] *= np.asarray(county.filter(ImageFilter.GaussianBlur(1))) / 255.
 Image.fromarray(rgba.astype('uint8'), 'RGBA').save(ROOT / 'web/density.webp', quality=82, method=6)
 print('合计', round((out * KM ** 2).sum()), '最高', round(b.max()))
